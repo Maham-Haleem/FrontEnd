@@ -191,6 +191,7 @@ const DashboardProvider = ({ children }: any) => {
 
   const [userProfile, setUserProfile] = useState({
     name: "Tech Solutions",
+    companyName: "Tech Solutions",
     email: "hr@techsolutions.com",
     logo: "https://ui-avatars.com/api/?name=Tech+Solutions&background=193648&color=fff&size=256",
     industry: "Information Technology",
@@ -291,10 +292,125 @@ const Header = ({ title, back = false, actionIcon, onAction }: any) => {
 };
 
 // --- MOU DETAIL SCREEN ---
+// --- MOU DETAIL SCREEN (UPDATED WITH SIGNATURE FUNCTIONALITY) ---
 function MoUDetailScreen({ route }: any) {
   const navigation = useNavigation();
   const { mou } = route.params;
   const { updateMouStatus } = useContext(DashboardContext);
+  const [loading, setLoading] = useState(false);
+  const [industrySignature, setIndustrySignature] = useState('');
+  const [universitySignature, setUniversitySignature] = useState('');
+  const [industrySignatory, setIndustrySignatory] = useState(mou.industrySignatory || '');
+  const [universitySignatory, setUniversitySignatory] = useState(mou.universitySignatory || '');
+
+  useEffect(() => {
+    // Load signatures from backend
+    fetchSignatures();
+  }, []);
+
+  const fetchSignatures = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(`http://10.0.2.2:5000/api/mou/${mou._id || mou.id}`);
+      const data = await response.json();
+      
+      if (data.industrySignatureImage) {
+        setIndustrySignature(data.industrySignatureImage);
+      }
+      if (data.universitySignatureImage) {
+        setUniversitySignature(data.universitySignatureImage);
+      }
+      if (data.industrySignatoryName) {
+        setIndustrySignatory(data.industrySignatoryName);
+      }
+      if (data.universitySignatoryName) {
+        setUniversitySignatory(data.universitySignatoryName);
+      }
+    } catch (error) {
+      console.error('Error fetching signatures:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const uploadSignature = async (type: 'industry' | 'university') => {
+    try {
+      const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      
+      if (!permissionResult.granted) {
+        Alert.alert('Permission Required', 'We need access to your photos to upload signatures.');
+        return;
+      }
+
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: true,
+        aspect: [4, 1],
+        quality: 0.8,
+        base64: true,
+      });
+
+      if (!result.canceled) {
+        Alert.prompt(
+          'Signatory Details',
+          'Enter signatory name:',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            {
+              text: 'Save',
+              onPress: async (signatoryName) => {
+                if (!signatoryName) {
+                  Alert.alert('Error', 'Signatory name is required');
+                  return;
+                }
+
+                const signatureImage = `data:image/jpeg;base64,${result.assets[0].base64}`;
+                const today = new Date().toISOString().split('T')[0];
+                
+                // Prepare data for backend
+                const signatureData = {
+                  [type === 'industry' ? 'industrySignatureImage' : 'universitySignatureImage']: signatureImage,
+                  [type === 'industry' ? 'industrySignatoryName' : 'universitySignatoryName']: signatoryName,
+                  [type === 'industry' ? 'industrySignedDate' : 'universitySignedDate']: today,
+                  [type === 'industry' ? 'industrySignatureStatus' : 'universitySignatureStatus']: 'signed'
+                };
+
+                // Send to backend
+                const response = await fetch(`http://10.0.2.2:5000/api/mou/${mou._id || mou.id}/add-signature`, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify(signatureData),
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                  Alert.alert('Success', 'Signature uploaded successfully!');
+                  
+                  // Update local state
+                  if (type === 'industry') {
+                    setIndustrySignature(signatureImage);
+                    setIndustrySignatory(signatoryName);
+                  } else {
+                    setUniversitySignature(signatureImage);
+                    setUniversitySignatory(signatoryName);
+                  }
+                } else {
+                  Alert.alert('Error', result.message || 'Failed to upload signature');
+                }
+              },
+            },
+          ],
+          'plain-text'
+        );
+      }
+    } catch (error) {
+      console.error('Error uploading signature:', error);
+      Alert.alert('Error', 'Failed to upload signature');
+    }
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -313,6 +429,18 @@ function MoUDetailScreen({ route }: any) {
       default: return COLORS.textLight;
     }
   };
+
+  if (loading) {
+    return (
+      <View style={styles.screenContainer}>
+        <Header title="MoU Details" back={true} />
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={COLORS.primary} />
+          <Text>Loading MoU details...</Text>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <ScrollView style={styles.screenContainer}>
@@ -398,42 +526,56 @@ function MoUDetailScreen({ route }: any) {
         ))}
       </View>
 
-      {/* Signatures Section */}
+      {/* Digital Signatures Section */}
       <View style={styles.detailSection}>
-        <Text style={styles.sectionTitle}>Signatories</Text>
+        <Text style={styles.sectionTitle}>Digital Signatures</Text>
         
         <View style={styles.signatureContainer}>
           {/* Industry Signature */}
           <View style={styles.signatureBox}>
-            <Text style={styles.signatureLabel}>Industry Partner</Text>
-            <Text style={styles.signatureName}>{mou.industrySignatory}</Text>
+            <Text style={styles.signatureLabel}>Company Partner</Text>
+            <Text style={styles.signatureName}>{industrySignatory}</Text>
             <Text style={styles.signatureRole}>Tech Solutions</Text>
-            {mou.industrySignature ? (
-              <Image source={{ uri: mou.industrySignature }} style={styles.signatureImage} />
+            
+            {industrySignature ? (
+              <Image source={{ uri: industrySignature }} style={styles.signatureImage} />
             ) : (
-              <View style={styles.pendingSignature}>
-                <Text style={styles.pendingText}>Signature Pending</Text>
-              </View>
+              <TouchableOpacity 
+                style={styles.addSignatureBtn}
+                onPress={() => uploadSignature('industry')}
+              >
+                <Ionicons name="add-circle-outline" size={30} color={COLORS.primary} />
+                <Text style={styles.addSignatureBtnText}>Upload Company Signature</Text>
+              </TouchableOpacity>
             )}
             <View style={styles.signatureDate}>
-              <Text style={styles.signatureDateText}>Date: {mou.startDate}</Text>
+              <Text style={styles.signatureDateText}>
+                {mou.startDate ? `Date: ${mou.startDate}` : 'Date: To be signed'}
+              </Text>
             </View>
           </View>
 
           {/* University Signature */}
           <View style={styles.signatureBox}>
             <Text style={styles.signatureLabel}>University</Text>
-            <Text style={styles.signatureName}>{mou.universitySignatory}</Text>
+            <Text style={styles.signatureName}>{universitySignatory}</Text>
             <Text style={styles.signatureRole}>{mou.university}</Text>
-            {mou.universitySignature ? (
-              <Image source={{ uri: mou.universitySignature }} style={styles.signatureImage} />
+            
+            {universitySignature ? (
+              <Image source={{ uri: universitySignature }} style={styles.signatureImage} />
             ) : (
-              <View style={styles.pendingSignature}>
-                <Text style={styles.pendingText}>Signature Pending</Text>
-              </View>
+              <TouchableOpacity 
+                style={styles.addSignatureBtn}
+                onPress={() => uploadSignature('university')}
+              >
+                <Ionicons name="add-circle-outline" size={30} color={COLORS.primary} />
+                <Text style={styles.addSignatureBtnText}>Upload University Signature</Text>
+              </TouchableOpacity>
             )}
             <View style={styles.signatureDate}>
-              <Text style={styles.signatureDateText}>Date: {mou.startDate}</Text>
+              <Text style={styles.signatureDateText}>
+                {mou.startDate ? `Date: ${mou.startDate}` : 'Date: To be signed'}
+              </Text>
             </View>
           </View>
         </View>
@@ -502,30 +644,45 @@ function MoUDetailScreen({ route }: any) {
     </ScrollView>
   );
 }
-
+// --- MOU SCREEN WITH TABS ---
 // --- MOU SCREEN WITH TABS ---
 function MoUScreen() {
   const navigation = useNavigation<any>();
-  //const { mous } = useContext(DashboardContext);
   const [activeTab, setActiveTab] = useState<'active' | 'draft' | 'expired'>('active');
-const [mous, setMous] = useState([]);
-useEffect(() => {
-  const loadMoUs = async () => {
-    try {
-      const res = await fetch("http://10.0.2.2:5000/api/mou/all");
-      const data = await res.json();
+  const [mous, setMous] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-      console.log("✅ Data received from backend:", data);
+  useEffect(() => {
+    const loadMoUs = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch("http://10.0.2.2:5000/api/mou/all");
+        
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        
+        const data = await res.json();
+        console.log("✅ Data received from backend:", data);
+        setMous(data);
+      } catch (error) {
+        console.log("❌ Fetch error:", error);
+        Alert.alert("Error", "Failed to load MoUs");
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    loadMoUs();
+  }, []);
 
-      setMous(data);
-    } catch (error) {
-      console.log("❌ Fetch error:", error);
-    }
-  };
-
-  loadMoUs();
-}, []);
-  const filteredMous = mous.filter(mou => mou.category === activeTab);
+  const filteredMous = mous.filter(mou => {
+    // Make sure your backend returns 'category' field
+    if (activeTab === 'active') return mou.category === 'active' || mou.status === 'Active';
+    if (activeTab === 'draft') return mou.category === 'draft' || mou.status === 'Draft';
+    if (activeTab === 'expired') return mou.category === 'expired' || mou.status === 'Expired';
+    return true;
+  });
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -540,13 +697,25 @@ useEffect(() => {
     return mous.filter(mou => mou.category === category).length;
   };
 
+  if (loading) {
+    return (
+      <View style={styles.screenContainer}>
+        <Header title="MoU Management" back={true} />
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={COLORS.primary} />
+          <Text>Loading MoUs...</Text>
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.screenContainer}>
       <Header title="MoU Management" back={true} />
-      
+     
       {/* Tab Navigation */}
       <View style={styles.tabContainer}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={[styles.tab, activeTab === 'active' && styles.activeTab]}
           onPress={() => setActiveTab('active')}
         >
@@ -554,8 +723,8 @@ useEffect(() => {
             Active ({getStatusCount('active')})
           </Text>
         </TouchableOpacity>
-        
-        <TouchableOpacity 
+       
+        <TouchableOpacity
           style={[styles.tab, activeTab === 'draft' && styles.activeTab]}
           onPress={() => setActiveTab('draft')}
         >
@@ -563,8 +732,8 @@ useEffect(() => {
             Draft ({getStatusCount('draft')})
           </Text>
         </TouchableOpacity>
-        
-        <TouchableOpacity 
+       
+        <TouchableOpacity
           style={[styles.tab, activeTab === 'expired' && styles.activeTab]}
           onPress={() => setActiveTab('expired')}
         >
@@ -576,8 +745,8 @@ useEffect(() => {
 
       {/* Create Button */}
       <View style={{ padding: 16, paddingBottom: 0 }}>
-        <TouchableOpacity 
-          style={styles.createButton} 
+        <TouchableOpacity
+          style={styles.createButton}
           onPress={() => navigation.navigate('CreateMoU')}
         >
           <Ionicons name="add-circle" size={22} color={COLORS.white} />
@@ -586,12 +755,12 @@ useEffect(() => {
       </View>
 
       {/* MoU List */}
-      <FlatList 
+      <FlatList
         data={filteredMous}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item._id || item.id.toString()} // Use _id for MongoDB
         contentContainerStyle={{ padding: 16 }}
         renderItem={({ item }) => (
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.mouCard}
             onPress={() => navigation.navigate('MoUDetail', { mou: item })}
           >
@@ -600,9 +769,9 @@ useEffect(() => {
               <View style={styles.mouLogoRow}>
                 <Image source={{ uri: item.universityLogo }} style={styles.mouSmallLogo} />
                 <Text style={styles.mouVersus}>×</Text>
-                <Image source={{ uri: item.industryLogo }} style={styles.mouSmallLogo} />
+                <Image source={{ uri: item.industryLogo || userProfile.logo }} style={styles.mouSmallLogo} />
               </View>
-              
+             
               <View style={[styles.statusBadge, { backgroundColor: getStatusColor(item.status) + '20' }]}>
                 <View style={[styles.statusDot, { backgroundColor: getStatusColor(item.status) }]} />
                 <Text style={[styles.statusText, { color: getStatusColor(item.status) }]}>{item.status}</Text>
@@ -610,9 +779,9 @@ useEffect(() => {
             </View>
 
             {/* Content */}
-            <Text style={styles.mouCardNumber}>{item.mouNumber}</Text>
+            <Text style={styles.mouCardNumber}>{item.mouNumber || `MOU-${item._id}`}</Text>
             <Text style={styles.mouCardTitle}>{item.title}</Text>
-            
+           
             <View style={styles.mouCardInfo}>
               <View style={styles.mouCardInfoItem}>
                 <Ionicons name="business" size={14} color={COLORS.primary} />
@@ -620,7 +789,7 @@ useEffect(() => {
               </View>
               <View style={styles.mouCardInfoItem}>
                 <Ionicons name="location" size={14} color={COLORS.primary} />
-                <Text style={styles.mouCardInfoText}>{item.dept}</Text>
+                <Text style={styles.mouCardInfoText}>{item.department || item.dept}</Text>
               </View>
             </View>
 
@@ -630,8 +799,8 @@ useEffect(() => {
                 <Text style={styles.mouCardDateLabel}>Start: {item.startDate}</Text>
                 <Text style={styles.mouCardDateLabel}>End: {item.endDate}</Text>
               </View>
-              
-              <TouchableOpacity 
+             
+              <TouchableOpacity
                 style={styles.viewDetailsBtn}
                 onPress={() => navigation.navigate('MoUDetail', { mou: item })}
               >
@@ -646,7 +815,7 @@ useEffect(() => {
             <Ionicons name="document-text" size={60} color={COLORS.border} />
             <Text style={styles.emptyStateText}>No {activeTab} MoUs found</Text>
             <Text style={styles.emptyStateSubtext}>
-              {activeTab === 'active' 
+              {activeTab === 'active'
                 ? "Active MoUs will appear here"
                 : activeTab === 'draft'
                 ? "Create a new MoU draft to get started"
@@ -659,6 +828,58 @@ useEffect(() => {
   );
 }
 
+const handleCreate = async () => {
+  if (!formData.dept || !formData.type || !formData.title) {
+    Alert.alert("Missing Information", "Please fill all required fields");
+    return;
+  }
+
+  // Prepare data for backend
+  const mouData = {
+    title: formData.title,
+    university: formData.university,
+    department: formData.dept,
+    type: formData.type,
+    duration: formData.duration,
+    description: formData.description,
+    objectives: formData.objectives.split('\n').filter(obj => obj.trim()),
+    terms: formData.terms.split('\n').filter(term => term.trim()),
+    contactPerson: formData.contactPerson,
+    contactEmail: formData.contactEmail,
+    contactPhone: formData.contactPhone,
+    status: "Draft",
+    category: "draft",
+    // Add industry partner info if needed
+    industryPartner: userProfile.name,
+    industryLogo: userProfile.logo
+  };
+
+  try {
+    // Make API call to backend
+    const response = await fetch("http://10.0.2.2:5000/api/mou/create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(mouData),
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+      Alert.alert(
+        "MoU Created",
+        "Draft MoU has been created successfully",
+        [{ text: "OK", onPress: () => navigation.goBack() }]
+      );
+    } else {
+      Alert.alert("Error", result.message || "Failed to create MoU");
+    }
+  } catch (error) {
+    console.error("Create MoU error:", error);
+    Alert.alert("Error", "Failed to connect to server");
+  }
+};
 // --- CREATE MOU SCREEN ---
 function CreateMoUScreen() {
   const navigation = useNavigation();
@@ -678,7 +899,7 @@ function CreateMoUScreen() {
     contactPhone: ""
   });
 
-  const handleCreate = () => {
+ /* const handleCreate = () => {
     if (!formData.dept || !formData.type || !formData.title) {
       Alert.alert("Missing Information", "Please fill all required fields");
       return;
@@ -696,8 +917,89 @@ function CreateMoUScreen() {
       "Draft MoU has been created successfully",
       [{ text: "OK", onPress: () => navigation.goBack() }]
     );
+  };*/
+
+  const handleCreate = async () => {
+  if (!formData.dept || !formData.type || !formData.title) {
+    Alert.alert("Missing Information", "Please fill all required fields");
+    return;
+  }
+
+  // Calculate dates based on duration
+  const getDatesFromDuration = (duration) => {
+    const startDate = new Date().toISOString().split('T')[0];
+    
+    let endDate = new Date();
+    if (duration === "6 Months") endDate.setMonth(endDate.getMonth() + 6);
+    else if (duration === "1 Year") endDate.setFullYear(endDate.getFullYear() + 1);
+    else if (duration === "2 Years") endDate.setFullYear(endDate.getFullYear() + 2);
+    else if (duration === "3 Years") endDate.setFullYear(endDate.getFullYear() + 3);
+    else if (duration === "5 Years") endDate.setFullYear(endDate.getFullYear() + 5);
+    else endDate.setFullYear(endDate.getFullYear() + 1); // Default 1 year
+    
+    return {
+      startDate,
+      endDate: endDate.toISOString().split('T')[0]
+    };
   };
 
+  const dates = getDatesFromDuration(formData.duration);
+
+  // Prepare data for backend
+  const mouData = {
+    title: formData.title,
+    university: formData.university,
+    department: formData.dept,
+    type: formData.type,
+    duration: formData.duration,
+    description: formData.description,
+    objectives: formData.objectives.split('\n').filter(obj => obj.trim()),
+    terms: formData.terms.split('\n').filter(term => term.trim()),
+    contactPerson: formData.contactPerson,
+    contactEmail: formData.contactEmail,
+    contactPhone: formData.contactPhone,
+    status: "Draft",
+    category: "draft",
+    industryPartner: userProfile.name,
+    industryLogo: userProfile.logo,
+    
+    // ADD THESE REQUIRED FIELDS:
+    companyName: userProfile.companyName || userProfile.name,
+    address: userProfile.address || "Not specified",
+    startDate: dates.startDate,
+    endDate: dates.endDate,
+    universityLogo: "https://www.riphah.edu.pk/wp-content/uploads/2023/01/cropped-Riphah-logo.png"
+  };
+
+  console.log("Sending data to backend:", JSON.stringify(mouData, null, 2));
+
+  try {
+    // Make API call to backend
+    const response = await fetch("http://10.0.2.2:5000/api/mou/create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(mouData),
+    });
+
+    const result = await response.json();
+    console.log("Backend response:", result);
+
+    if (response.ok) {
+      Alert.alert(
+        "MoU Created",
+        "Draft MoU has been created successfully",
+        [{ text: "OK", onPress: () => navigation.goBack() }]
+      );
+    } else {
+      Alert.alert("Error", result.message || "Failed to create MoU");
+    }
+  } catch (error) {
+    console.error("Create MoU error:", error);
+    Alert.alert("Error", "Failed to connect to server");
+  }
+};
   return (
     <ScrollView style={styles.screenContainer}>
       <Header title="Create New MoU" back={true} />
@@ -860,21 +1162,117 @@ function CreateMoUScreen() {
 }
 
 // --- HOME SCREEN (Updated with MoU Stats) ---
+// --- HOME SCREEN (Updated with MoU Stats) ---
+// --- HOME SCREEN (Updated with MoU Stats) ---
 function HomeScreen() {
   const navigation = useNavigation<any>();
-  const { internships, projects, mous, userProfile } = useContext(DashboardContext);
+  const { internships, projects, mous: mockMous, userProfile } = useContext(DashboardContext);
+  const [realMous, setRealMous] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [mouStats, setMouStats] = useState({
+    active: 0,
+    draft: 0,
+    expiringSoon: 0,
+    total: 0
+  });
 
-  const activeMous = mous.filter(mou => mou.category === 'active').length;
-  const draftMous = mous.filter(mou => mou.category === 'draft').length;
-  const expiringMous = mous.filter(mou => {
-    if (mou.category === 'active' && mou.endDate) {
-      const endDate = new Date(mou.endDate);
-      const today = new Date();
-      const monthsDiff = (endDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24 * 30);
-      return monthsDiff <= 3; // Expiring in 3 months or less
-    }
-    return false;
-  }).length;
+  useEffect(() => {
+    const fetchRecentMous = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch("http://10.0.2.2:5000/api/mou/all");
+        
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        
+        const data = await res.json();
+        console.log("✅ Dashboard - MoUs received from backend:", data);
+        setRealMous(data);
+        
+        // Calculate statistics from REAL data
+        calculateMouStats(data);
+      } catch (error) {
+        console.log("❌ Dashboard - Fetch error:", error);
+        // If API fails, fall back to mock data
+        setRealMous(mockMous);
+        calculateMouStats(mockMous);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchRecentMous();
+  }, []);
+
+  // Function to calculate MoU statistics
+  const calculateMouStats = (mousData) => {
+    let activeCount = 0;
+    let draftCount = 0;
+    let expiringSoonCount = 0;
+    const today = new Date();
+    
+    mousData.forEach(mou => {
+      // Check status first
+      if (mou.status === 'Active' || mou.category === 'active') {
+        activeCount++;
+        
+        // Check if expiring soon (within 30 days)
+        if (mou.endDate) {
+          try {
+            const endDate = new Date(mou.endDate);
+            const timeDiff = endDate.getTime() - today.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            if (daysDiff > 0 && daysDiff <= 30) {
+              expiringSoonCount++;
+            }
+          } catch (error) {
+            console.log("Error parsing date:", mou.endDate);
+          }
+        }
+      } else if (mou.status === 'Draft' || mou.category === 'draft') {
+        draftCount++;
+      }
+      // Note: Expired MoUs are not counted separately here
+    });
+    
+    setMouStats({
+      active: activeCount,
+      draft: draftCount,
+      expiringSoon: expiringSoonCount,
+      total: mousData.length
+    });
+  };
+
+  // Use real MoUs from backend, fall back to mock data if realMous is empty
+  const displayMous = realMous.length > 0 ? realMous : mockMous;
+
+  if (loading) {
+    return (
+      <View style={styles.screenContainer}>
+        <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
+        <View style={styles.header}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => navigation.openDrawer()}>
+              <Image source={{ uri: userProfile.logo }} style={styles.headerAvatar} />
+            </TouchableOpacity>
+            <View style={{ marginLeft: 12 }}>
+              <Text style={styles.greetingText}>Welcome back,</Text>
+              <Text style={styles.headerTitle}>{userProfile.name}</Text>
+            </View>
+          </View>
+          <TouchableOpacity onPress={() => navigation.navigate("AIChatbot")} style={styles.aiFab}>
+            <Ionicons name="sparkles" size={20} color={COLORS.white} />
+          </TouchableOpacity>
+        </View>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={COLORS.primary} />
+          <Text>Loading Dashboard...</Text>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.screenContainer}>
@@ -906,25 +1304,25 @@ function HomeScreen() {
             <Text style={styles.statLabel}>Projects</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statNumber}>{mous.length}</Text>
+            <Text style={styles.statNumber}>{mouStats.total}</Text>
             <Text style={styles.statLabel}>MoUs</Text>
           </View>
         </View>
 
-        {/* MoU Status Overview */}
+        {/* MoU Status Overview - NOW SHOWING REAL DATA FROM DATABASE */}
         <View style={styles.mouOverview}>
           <Text style={styles.sectionHeader}>MoU Status</Text>
           <View style={styles.mouStatusGrid}>
             <View style={[styles.mouStatusCard, { backgroundColor: '#DEF7EC' }]}>
-              <Text style={[styles.mouStatusNumber, { color: COLORS.success }]}>{activeMous}</Text>
+              <Text style={[styles.mouStatusNumber, { color: COLORS.success }]}>{mouStats.active}</Text>
               <Text style={styles.mouStatusLabel}>Active</Text>
             </View>
             <View style={[styles.mouStatusCard, { backgroundColor: '#FEF3C7' }]}>
-              <Text style={[styles.mouStatusNumber, { color: COLORS.warning }]}>{draftMous}</Text>
+              <Text style={[styles.mouStatusNumber, { color: COLORS.warning }]}>{mouStats.draft}</Text>
               <Text style={styles.mouStatusLabel}>Draft</Text>
             </View>
             <View style={[styles.mouStatusCard, { backgroundColor: '#FEE2E2' }]}>
-              <Text style={[styles.mouStatusNumber, { color: COLORS.danger }]}>{expiringMous}</Text>
+              <Text style={[styles.mouStatusNumber, { color: COLORS.danger }]}>{mouStats.expiringSoon}</Text>
               <Text style={styles.mouStatusLabel}>Expiring Soon</Text>
             </View>
           </View>
@@ -959,8 +1357,8 @@ function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Recent MoUs */}
-        {mous.length > 0 && (
+        {/* Recent MoUs - Now showing REAL MoUs from database */}
+        {displayMous.length > 0 && (
           <View style={styles.recentSection}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.sectionHeader}>Recent MoUs</Text>
@@ -968,32 +1366,46 @@ function HomeScreen() {
                 <Text style={styles.seeAllText}>See All</Text>
               </TouchableOpacity>
             </View>
-            {mous.slice(0, 2).map(mou => (
+            {displayMous.slice(0, 3).map(mou => (
               <TouchableOpacity 
-                key={mou.id} 
+                key={mou._id || mou.id} 
                 style={styles.recentMouCard}
                 onPress={() => navigation.navigate('MoUDetail', { mou })}
               >
                 <View style={styles.recentMouHeader}>
                   <View style={styles.recentMouLogos}>
-                    <Image source={{ uri: mou.universityLogo }} style={styles.recentMouLogo} />
+                    <Image 
+                      source={{ uri: mou.universityLogo || "https://www.riphah.edu.pk/wp-content/uploads/2023/01/cropped-Riphah-logo.png" }} 
+                      style={styles.recentMouLogo} 
+                    />
                     <Text style={styles.recentMouX}>×</Text>
-                    <Image source={{ uri: mou.industryLogo }} style={styles.recentMouLogo} />
+                    <Image 
+                      source={{ uri: mou.industryLogo || userProfile.logo }} 
+                      style={styles.recentMouLogo} 
+                    />
                   </View>
                   <View style={[
                     styles.recentMouStatus, 
-                    { backgroundColor: mou.category === 'active' ? '#DEF7EC' : mou.category === 'draft' ? '#FEF3C7' : '#FEE2E2' }
+                    { 
+                      backgroundColor: (mou.category === 'active' || mou.status === 'Active') ? '#DEF7EC' : 
+                                      (mou.category === 'draft' || mou.status === 'Draft') ? '#FEF3C7' : '#FEE2E2' 
+                    }
                   ]}>
                     <Text style={[
                       styles.recentMouStatusText,
-                      { color: mou.category === 'active' ? COLORS.success : mou.category === 'draft' ? COLORS.warning : COLORS.danger }
-                    ]}>{mou.status}</Text>
+                      { 
+                        color: (mou.category === 'active' || mou.status === 'Active') ? COLORS.success : 
+                               (mou.category === 'draft' || mou.status === 'Draft') ? COLORS.warning : COLORS.danger 
+                      }
+                    ]}>
+                      {mou.status || (mou.category === 'active' ? 'Active' : mou.category === 'draft' ? 'Draft' : 'Expired')}
+                    </Text>
                   </View>
                 </View>
-                <Text style={styles.recentMouTitle}>{mou.title}</Text>
+                <Text style={styles.recentMouTitle} numberOfLines={1}>{mou.title}</Text>
                 <Text style={styles.recentMouUni}>{mou.university}</Text>
                 <View style={styles.recentMouFooter}>
-                  <Text style={styles.recentMouDate}>Ends: {mou.endDate}</Text>
+                  <Text style={styles.recentMouDate}>Ends: {mou.endDate || "N/A"}</Text>
                   <Ionicons name="chevron-forward" size={16} color={COLORS.textLight} />
                 </View>
               </TouchableOpacity>
@@ -1004,7 +1416,6 @@ function HomeScreen() {
     </View>
   );
 }
-
 // --- PROFILE SCREEN ---
 function ProfileScreen() {
   const navigation = useNavigation();
@@ -1613,7 +2024,13 @@ const styles = StyleSheet.create({
     alignItems: 'center', 
     elevation: 5 
   },
-
+loadingContainer: {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: COLORS.background,
+  padding: 20,
+},
   // Dashboard
   statsContainer: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 24 },
   statCard: { 
