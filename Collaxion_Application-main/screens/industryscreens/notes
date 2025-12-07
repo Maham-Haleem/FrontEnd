@@ -1,0 +1,5315 @@
+
+// import { Ionicons } from "@expo/vector-icons";
+// import {
+//   createDrawerNavigator, DrawerContentScrollView, DrawerItemList
+// } from "@react-navigation/drawer";
+// import { useNavigation } from "@react-navigation/native";
+// import * as ImagePicker from 'expo-image-picker';
+// import React, { useState } from "react";
+// import {
+//   Dimensions,
+//   FlatList,
+//   Image,
+//   KeyboardAvoidingView, Platform,
+//   ScrollView,
+//   StyleSheet,
+//   Text,
+//   TextInput,
+//   TouchableOpacity,
+//   View
+// } from "react-native";
+
+// const { width } = Dimensions.get('window');
+
+// // Define navigation types
+// type DrawerParamList = {
+//   Home: undefined;
+//   PostInternship: undefined;
+//   PostNewInternship: undefined;
+//   DraftInternships: undefined;
+//   ViewPostedInternships: undefined;
+//   MoUs: undefined;
+//   Profile: undefined;
+//   ManageProjects: undefined;
+//   PostNewProject: undefined;
+//   DraftProjects: undefined;
+//   ViewPostedProjects: undefined;
+//   ProjectApplications: undefined;
+//   MessagesMain: undefined;
+//   ChatScreen: undefined;
+//   NewMessage: undefined;
+//   AIChatbot: undefined;
+// };
+
+// // --- Home Screen ---
+// function HomeScreen() {
+//   const navigation = useNavigation<any>();
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.openDrawer()}>
+//           <Ionicons name="menu-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Industry Dashboard</Text>
+//         {/* AI Icon added here */}
+//         <TouchableOpacity onPress={() => navigation.navigate("AIChatbot")}>
+//           <Ionicons name="sparkles-outline" size={24} color="#193648" />
+//         </TouchableOpacity>
+//       </View>
+
+//       <View style={styles.cardContainer}>
+//         <TouchableOpacity
+//           style={styles.card}
+//           activeOpacity={0.85}
+//           onPress={() => navigation.navigate("PostInternship")}
+//         >
+//           <View style={styles.iconCircle}>
+//             <Ionicons name="briefcase-outline" size={26} color="#fff" />
+//           </View>
+//           <Text style={styles.cardTitle}>Manage Internship</Text>
+//           <Text style={styles.cardDesc}>Share internship opportunities easily.</Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.card}
+//           activeOpacity={0.85}
+//           onPress={() => navigation.navigate("ManageProjects")}
+//         >
+//           <View style={[styles.iconCircle, { backgroundColor: "#193648" }]}>
+//             <Ionicons name="folder-outline" size={26} color="#fff" />
+//           </View>
+//           <Text style={styles.cardTitle}>Manage Projects</Text>
+//           <Text style={styles.cardDesc}>Collaborate on research and development projects.</Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.card}
+//           activeOpacity={0.85}
+//           onPress={() => navigation.navigate("MoUs")}
+//         >
+//           <View style={[styles.iconCircle, { backgroundColor: "#193648" }]}>
+//             <Ionicons name="document-text-outline" size={26} color="#fff" />
+//           </View>
+//           <Text style={styles.cardTitle}>View MoUs</Text>
+//           <Text style={styles.cardDesc}>Check your existing collaborations.</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   );
+// }
+
+// // --- MoUs Screen ---
+// function MoUScreen() {
+//   const navigation = useNavigation();
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Your Active MoUs</Text>
+//       </View>
+//       <View style={styles.content}>
+//         <Text style={styles.text}>List of MoUs will appear here...</Text>
+//       </View>
+//     </View>
+//   );
+// }
+
+// // --- BEAUTIFUL POST INTERNSHIP MAIN SCREEN ---
+// function PostInternship() {
+//   const navigation = useNavigation();
+
+//   const features = [
+//     {
+//       id: 1,
+//       title: "Post New Internship",
+//       description: "Create and publish new internship opportunities for students",
+//       icon: "add-circle",
+//       color: "#193648",
+//       screen: "PostNewInternship"
+//     },
+//     {
+//       id: 2,
+//       title: "Draft Internships",
+//       description: "View and manage your saved draft internships",
+//       icon: "document-text",
+//       color: "#193648",
+//       screen: "DraftInternships"
+//     },
+//     {
+//       id: 3,
+//       title: "View Posted Internships",
+//       description: "See all your active and previous internship posts",
+//       icon: "list",
+//       color: "#193648",
+//       screen: "ViewPostedInternships"
+//     }
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Internship Management</Text>
+//       </View>
+
+//       <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+//         <View style={styles.heroSection}>
+//           <View style={[styles.heroIcon, { backgroundColor: "#e8f0f5" }]}>
+//             <Ionicons name="briefcase" size={40} color="#193648" />
+//           </View>
+//           <Text style={styles.heroTitle}>Manage Internships</Text>
+//           <Text style={styles.heroSubtitle}>
+//             Create, manage and track your internship opportunities in one place
+//           </Text>
+//         </View>
+
+//         <View style={styles.featuresContainer}>
+//           {features.map((feature) => (
+//             <TouchableOpacity
+//               key={feature.id}
+//               style={[styles.featureCard, { borderLeftColor: feature.color }]}
+//               onPress={() => navigation.navigate(feature.screen as any)}
+//               activeOpacity={0.9}
+//             >
+//               <View style={[styles.featureIcon, { backgroundColor: feature.color }]}>
+//                 <Ionicons name={feature.icon as any} size={24} color="#fff" />
+//               </View>
+
+//               <View style={styles.featureContent}>
+//                 <Text style={styles.featureTitle}>{feature.title}</Text>
+//                 <Text style={styles.featureDescription}>{feature.description}</Text>
+//               </View>
+
+//               <View style={styles.arrowContainer}>
+//                 <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
+//               </View>
+//             </TouchableOpacity>
+//           ))}
+//         </View>
+
+//         <View style={styles.statsContainer}>
+//           <Text style={styles.statsTitle}>Quick Overview</Text>
+//           <View style={styles.statsGrid}>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>12</Text>
+//               <Text style={styles.statLabel}>Active Posts</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>5</Text>
+//               <Text style={styles.statLabel}>Drafts</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>156</Text>
+//               <Text style={styles.statLabel}>Applications</Text>
+//             </View>
+//           </View>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- Post New Internship Screen ---
+// function PostNewInternshipScreen() {
+//   const navigation = useNavigation();
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Post New Internship</Text>
+//       </View>
+
+//       <ScrollView style={styles.formContainer}>
+//         <Text style={styles.formSectionTitle}>Internship Details</Text>
+
+//         <Text style={styles.label}>Internship Title *</Text>
+//         <TextInput style={styles.input} placeholder="e.g., Frontend Developer Intern" />
+
+//         <Text style={styles.label}>Company Name *</Text>
+//         <TextInput style={styles.input} placeholder="Enter your company name" />
+
+//         <Text style={styles.label}>Description *</Text>
+//         <TextInput
+//           style={[styles.input, styles.textArea]}
+//           placeholder="Describe the internship role, responsibilities, and requirements..."
+//           multiline
+//           numberOfLines={6}
+//         />
+
+//         <Text style={styles.label}>Location</Text>
+//         <TextInput style={styles.input} placeholder="e.g., Remote, Karachi, Lahore" />
+
+//         <Text style={styles.label}>Stipend (per month)</Text>
+//         <TextInput style={styles.input} placeholder="e.g., Rs. 25,000" keyboardType="numeric" />
+
+//         <Text style={styles.label}>Duration</Text>
+//         <TextInput style={styles.input} placeholder="e.g., 3 months, 6 months" />
+
+//         <Text style={styles.label}>Required Skills</Text>
+//         <TextInput style={styles.input} placeholder="e.g., React, JavaScript, CSS" />
+
+//         <View style={styles.buttonContainer}>
+//           <TouchableOpacity
+//             style={[styles.submitButton, { backgroundColor: "#6b7280" }]}
+//             onPress={() => navigation.goBack()}
+//           >
+//             <Text style={styles.submitButtonText}>Cancel</Text>
+//           </TouchableOpacity>
+
+//           <TouchableOpacity
+//             style={[styles.submitButton, { backgroundColor: "#193648" }]}
+//             onPress={() => {
+//               alert("Internship posted successfully!");
+//               navigation.navigate("PostInternship");
+//             }}
+//           >
+//             <Text style={styles.submitButtonText}>Publish</Text>
+//           </TouchableOpacity>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- Draft Internships Screen ---
+// function DraftInternshipsScreen() {
+//   const navigation = useNavigation();
+
+//   const draftInternships = [
+//     { id: 1, title: "Backend Developer Intern", company: "Tech Solutions", date: "2024-01-15" },
+//     { id: 2, title: "UI/UX Designer Intern", company: "Creative Agency", date: "2024-01-10" },
+//     { id: 3, title: "Data Analyst Intern", company: "Analytics Pro", date: "2024-01-05" },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Draft Internships</Text>
+//       </View>
+
+//       <ScrollView style={styles.listContainer}>
+//         <View style={styles.listHeader}>
+//           <Ionicons name="document-text-outline" size={40} color="#193648" />
+//           <Text style={styles.sectionTitle}>Your Drafts ({draftInternships.length})</Text>
+//           <Text style={styles.sectionSubtitle}>Continue editing your draft internships</Text>
+//         </View>
+
+//         {draftInternships.map((draft) => (
+//           <View key={draft.id} style={styles.listItem}>
+//             <View style={styles.listItemContent}>
+//               <Text style={styles.listItemTitle}>{draft.title}</Text>
+//               <Text style={styles.listItemCompany}>{draft.company}</Text>
+//               <Text style={styles.listItemDate}>Created: {draft.date}</Text>
+//             </View>
+//             <View style={styles.listItemActions}>
+//               <TouchableOpacity style={[styles.editButton, { backgroundColor: "#e8f0f5" }]}>
+//                 <Ionicons name="create-outline" size={18} color="#193648" />
+//                 <Text style={[styles.editButtonText, { color: "#193648" }]}>Edit</Text>
+//               </TouchableOpacity>
+//               <TouchableOpacity style={styles.deleteButton}>
+//                 <Ionicons name="trash-outline" size={18} color="#ef4444" />
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         ))}
+
+//         <TouchableOpacity
+//           style={[styles.addDraftButton, { borderColor: "#193648" }]}
+//           onPress={() => navigation.navigate("PostNewInternship")}
+//         >
+//           <Ionicons name="add-circle-outline" size={24} color="#193648" />
+//           <Text style={[styles.addDraftButtonText, { color: "#193648" }]}>Create New Draft</Text>
+//         </TouchableOpacity>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- View Posted Internships Screen ---
+// function ViewPostedInternshipsScreen() {
+//   const navigation = useNavigation();
+
+//   const postedInternships = [
+//     {
+//       id: 1,
+//       title: "Frontend Developer Intern",
+//       company: "WebTech Solutions",
+//       date: "2024-01-20",
+//       applications: 45,
+//       status: "Active"
+//     },
+//     {
+//       id: 2,
+//       title: "Mobile App Developer",
+//       company: "AppInnovate",
+//       date: "2024-01-18",
+//       applications: 32,
+//       status: "Active"
+//     },
+//     {
+//       id: 3,
+//       title: "Digital Marketing Intern",
+//       company: "MarketGrow",
+//       date: "2024-01-10",
+//       applications: 28,
+//       status: "Closed"
+//     },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Posted Internships</Text>
+//       </View>
+
+//       <ScrollView style={styles.listContainer}>
+//         <View style={styles.listHeader}>
+//           <Ionicons name="list-outline" size={40} color="#193648" />
+//           <Text style={styles.sectionTitle}>Your Posted Internships</Text>
+//           <Text style={styles.sectionSubtitle}>Manage your active and closed internships</Text>
+//         </View>
+
+//         {postedInternships.map((internship) => (
+//           <View key={internship.id} style={[
+//             styles.listItem,
+//             internship.status === "Closed" && styles.closedItem
+//           ]}>
+//             <View style={styles.listItemContent}>
+//               <View style={styles.internshipHeader}>
+//                 <Text style={styles.listItemTitle}>{internship.title}</Text>
+//                 <View style={[
+//                   styles.statusBadge,
+//                   internship.status === "Active" ? [styles.activeBadge, { backgroundColor: "#e8f0f5" }] : styles.closedBadge
+//                 ]}>
+//                   <Text style={styles.statusText}>{internship.status}</Text>
+//                 </View>
+//               </View>
+//               <Text style={styles.listItemCompany}>{internship.company}</Text>
+//               <Text style={styles.listItemDate}>Posted: {internship.date}</Text>
+//               <Text style={styles.applicationCount}>
+//                 {internship.applications} Applications
+//               </Text>
+//             </View>
+//             <View style={styles.listItemActions}>
+//               <TouchableOpacity style={[styles.viewButton, { backgroundColor: "#e8f0f5" }]}>
+//                 <Ionicons name="eye-outline" size={18} color="#193648" />
+//                 <Text style={[styles.viewButtonText, { color: "#193648" }]}>View</Text>
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         ))}
+
+//         <View style={styles.statsCard}>
+//           <Text style={styles.statsTitle}>Total Performance</Text>
+//           <View style={styles.statsGrid}>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>3</Text>
+//               <Text style={styles.statLabel}>Total Posts</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>105</Text>
+//               <Text style={styles.statLabel}>Applications</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>2</Text>
+//               <Text style={styles.statLabel}>Active</Text>
+//             </View>
+//           </View>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- NEW: Manage Projects Main Screen ---
+// function ManageProjects() {
+//   const navigation = useNavigation();
+
+//   const features = [
+//     {
+//       id: 1,
+//       title: "Post New Project",
+//       description: "Create and publish new research or development projects",
+//       icon: "add-circle",
+//       color: "#193648",
+//       screen: "PostNewProject"
+//     },
+//     {
+//       id: 2,
+//       title: "Draft Projects",
+//       description: "View and manage your saved draft projects",
+//       icon: "document-text",
+//       color: "#193648",
+//       screen: "DraftProjects"
+//     },
+//     {
+//       id: 3,
+//       title: "View Posted Projects",
+//       description: "See all your active and previous project posts",
+//       icon: "list",
+//       color: "#193648",
+//       screen: "ViewPostedProjects"
+//     },
+//     {
+//       id: 4,
+//       title: "Project Applications",
+//       description: "Manage student applications for your projects",
+//       icon: "people",
+//       color: "#193648",
+//       screen: "ProjectApplications"
+//     }
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Project Management</Text>
+//       </View>
+
+//       <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+//         <View style={styles.heroSection}>
+//           <View style={[styles.heroIcon, { backgroundColor: "#e8f0f5" }]}>
+//             <Ionicons name="folder" size={40} color="#193648" />
+//           </View>
+//           <Text style={styles.heroTitle}>Manage Projects</Text>
+//           <Text style={styles.heroSubtitle}>
+//             Collaborate with universities on research and development projects
+//           </Text>
+//         </View>
+
+//         <View style={styles.featuresContainer}>
+//           {features.map((feature) => (
+//             <TouchableOpacity
+//               key={feature.id}
+//               style={[styles.featureCard, { borderLeftColor: feature.color }]}
+//               onPress={() => navigation.navigate(feature.screen as any)}
+//               activeOpacity={0.9}
+//             >
+//               <View style={[styles.featureIcon, { backgroundColor: feature.color }]}>
+//                 <Ionicons name={feature.icon as any} size={24} color="#fff" />
+//               </View>
+
+//               <View style={styles.featureContent}>
+//                 <Text style={styles.featureTitle}>{feature.title}</Text>
+//                 <Text style={styles.featureDescription}>{feature.description}</Text>
+//               </View>
+
+//               <View style={styles.arrowContainer}>
+//                 <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
+//               </View>
+//             </TouchableOpacity>
+//           ))}
+//         </View>
+
+//         <View style={styles.statsContainer}>
+//           <Text style={styles.statsTitle}>Project Overview</Text>
+//           <View style={styles.statsGrid}>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>8</Text>
+//               <Text style={styles.statLabel}>Active Projects</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>3</Text>
+//               <Text style={styles.statLabel}>Drafts</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>89</Text>
+//               <Text style={styles.statLabel}>Applications</Text>
+//             </View>
+//           </View>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- NEW: Post New Project Screen ---
+// function PostNewProjectScreen() {
+//   const navigation = useNavigation();
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Post New Project</Text>
+//       </View>
+
+//       <ScrollView style={styles.formContainer}>
+//         <Text style={styles.formSectionTitle}>Project Details</Text>
+
+//         <Text style={styles.label}>Project Title *</Text>
+//         <TextInput style={styles.input} placeholder="e.g., AI-Based Healthcare Solution" />
+
+//         <Text style={styles.label}>Project Type *</Text>
+//         <TextInput style={styles.input} placeholder="e.g., Research, Development, Innovation" />
+
+//         <Text style={styles.label}>Description *</Text>
+//         <TextInput
+//           style={[styles.input, styles.textArea]}
+//           placeholder="Describe the project objectives, scope, and expected outcomes..."
+//           multiline
+//           numberOfLines={6}
+//         />
+
+//         <Text style={styles.label}>Required Skills</Text>
+//         <TextInput style={styles.input} placeholder="e.g., Python, Machine Learning, Data Analysis" />
+
+//         <Text style={styles.label}>Duration</Text>
+//         <TextInput style={styles.input} placeholder="e.g., 6 months, 1 year" />
+
+//         <Text style={styles.label}>Budget (if any)</Text>
+//         <TextInput style={styles.input} placeholder="e.g., Rs. 500,000" keyboardType="numeric" />
+
+//         <Text style={styles.label}>Expected Outcomes</Text>
+//         <TextInput
+//           style={[styles.input, styles.textArea]}
+//           placeholder="Describe what you expect to achieve from this project..."
+//           multiline
+//           numberOfLines={4}
+//         />
+
+//         <Text style={styles.label}>Collaboration Requirements</Text>
+//         <TextInput style={styles.input} placeholder="e.g., University researchers, Student teams" />
+
+//         <View style={styles.buttonContainer}>
+//           <TouchableOpacity
+//             style={[styles.submitButton, { backgroundColor: "#6b7280" }]}
+//             onPress={() => navigation.goBack()}
+//           >
+//             <Text style={styles.submitButtonText}>Cancel</Text>
+//           </TouchableOpacity>
+
+//           <TouchableOpacity
+//             style={[styles.submitButton, { backgroundColor: "#193648" }]}
+//             onPress={() => {
+//               alert("Project posted successfully!");
+//               navigation.navigate("ManageProjects");
+//             }}
+//           >
+//             <Text style={styles.submitButtonText}>Publish Project</Text>
+//           </TouchableOpacity>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- NEW: Draft Projects Screen ---
+// function DraftProjectsScreen() {
+//   const navigation = useNavigation();
+
+//   const draftProjects = [
+//     { id: 1, title: "Blockchain Supply Chain", type: "Research", date: "2024-01-18" },
+//     { id: 2, title: "IoT Smart Campus", type: "Development", date: "2024-01-12" },
+//     { id: 3, title: "AI Customer Support", type: "Innovation", date: "2024-01-05" },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Draft Projects</Text>
+//       </View>
+
+//       <ScrollView style={styles.listContainer}>
+//         <View style={styles.listHeader}>
+//           <Ionicons name="document-text-outline" size={40} color="#193648" />
+//           <Text style={styles.sectionTitle}>Your Draft Projects ({draftProjects.length})</Text>
+//           <Text style={styles.sectionSubtitle}>Continue editing your draft projects</Text>
+//         </View>
+
+//         {draftProjects.map((project) => (
+//           <View key={project.id} style={styles.listItem}>
+//             <View style={styles.listItemContent}>
+//               <Text style={styles.listItemTitle}>{project.title}</Text>
+//               <Text style={[styles.listItemCompany, { color: "#193648" }]}>{project.type}</Text>
+//               <Text style={styles.listItemDate}>Created: {project.date}</Text>
+//             </View>
+//             <View style={styles.listItemActions}>
+//               <TouchableOpacity style={[styles.editButton, { backgroundColor: "#e8f0f5" }]}>
+//                 <Ionicons name="create-outline" size={18} color="#193648" />
+//                 <Text style={[styles.editButtonText, { color: "#193648" }]}>Edit</Text>
+//               </TouchableOpacity>
+//               <TouchableOpacity style={styles.deleteButton}>
+//                 <Ionicons name="trash-outline" size={18} color="#ef4444" />
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         ))}
+
+//         <TouchableOpacity
+//           style={[styles.addDraftButton, { borderColor: "#193648" }]}
+//           onPress={() => navigation.navigate("PostNewProject")}
+//         >
+//           <Ionicons name="add-circle-outline" size={24} color="#193648" />
+//           <Text style={[styles.addDraftButtonText, { color: "#193648" }]}>Create New Draft</Text>
+//         </TouchableOpacity>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- NEW: View Posted Projects Screen ---
+// function ViewPostedProjectsScreen() {
+//   const navigation = useNavigation();
+
+//   const postedProjects = [
+//     {
+//       id: 1,
+//       title: "AI Healthcare Diagnostics",
+//       type: "Research",
+//       date: "2024-01-22",
+//       applications: 23,
+//       status: "Active"
+//     },
+//     {
+//       id: 2,
+//       title: "Smart City IoT Platform",
+//       type: "Development",
+//       date: "2024-01-15",
+//       applications: 18,
+//       status: "Active"
+//     },
+//     {
+//       id: 3,
+//       title: "Blockchain Voting System",
+//       type: "Innovation",
+//       date: "2024-01-08",
+//       applications: 15,
+//       status: "Completed"
+//     },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Posted Projects</Text>
+//       </View>
+
+//       <ScrollView style={styles.listContainer}>
+//         <View style={styles.listHeader}>
+//           <Ionicons name="list-outline" size={40} color="#193648" />
+//           <Text style={styles.sectionTitle}>Your Posted Projects</Text>
+//           <Text style={styles.sectionSubtitle}>Manage your active and completed projects</Text>
+//         </View>
+
+//         {postedProjects.map((project) => (
+//           <View key={project.id} style={[
+//             styles.listItem,
+//             project.status === "Completed" && styles.closedItem
+//           ]}>
+//             <View style={styles.listItemContent}>
+//               <View style={styles.internshipHeader}>
+//                 <Text style={styles.listItemTitle}>{project.title}</Text>
+//                 <View style={[
+//                   styles.statusBadge,
+//                   project.status === "Active" ? [styles.activeBadge, { backgroundColor: "#e8f0f5" }] : styles.closedBadge
+//                 ]}>
+//                   <Text style={styles.statusText}>{project.status}</Text>
+//                 </View>
+//               </View>
+//               <Text style={[styles.listItemCompany, { color: "#193648" }]}>{project.type}</Text>
+//               <Text style={styles.listItemDate}>Posted: {project.date}</Text>
+//               <Text style={styles.applicationCount}>
+//                 {project.applications} Applications
+//               </Text>
+//             </View>
+//             <View style={styles.listItemActions}>
+//               <TouchableOpacity style={[styles.viewButton, { backgroundColor: "#e8f0f5" }]}>
+//                 <Ionicons name="eye-outline" size={18} color="#193648" />
+//                 <Text style={[styles.viewButtonText, { color: "#193648" }]}>View</Text>
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         ))}
+
+//         <View style={styles.statsCard}>
+//           <Text style={styles.statsTitle}>Project Performance</Text>
+//           <View style={styles.statsGrid}>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>3</Text>
+//               <Text style={styles.statLabel}>Total Projects</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>56</Text>
+//               <Text style={styles.statLabel}>Applications</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>2</Text>
+//               <Text style={styles.statLabel}>Active</Text>
+//             </View>
+//           </View>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- NEW: Project Applications Screen ---
+// function ProjectApplicationsScreen() {
+//   const navigation = useNavigation();
+
+//   const applications = [
+//     {
+//       id: 1,
+//       studentName: "Ali Ahmed",
+//       project: "AI Healthcare Diagnostics",
+//       date: "2024-01-25",
+//       status: "Pending"
+//     },
+//     {
+//       id: 2,
+//       studentName: "Sara Khan",
+//       project: "Smart City IoT Platform",
+//       date: "2024-01-24",
+//       status: "Shortlisted"
+//     },
+//     {
+//       id: 3,
+//       studentName: "Ahmed Raza",
+//       project: "AI Healthcare Diagnostics",
+//       date: "2024-01-23",
+//       status: "Rejected"
+//     },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Project Applications</Text>
+//       </View>
+
+//       <ScrollView style={styles.listContainer}>
+//         <View style={styles.listHeader}>
+//           <Ionicons name="people-outline" size={40} color="#193648" />
+//           <Text style={styles.sectionTitle}>Project Applications</Text>
+//           <Text style={styles.sectionSubtitle}>Manage student applications for your projects</Text>
+//         </View>
+
+//         {applications.map((application) => (
+//           <View key={application.id} style={styles.listItem}>
+//             <View style={styles.listItemContent}>
+//               <Text style={styles.listItemTitle}>{application.studentName}</Text>
+//               <Text style={[styles.listItemCompany, { color: "#193648" }]}>{application.project}</Text>
+//               <Text style={styles.listItemDate}>Applied: {application.date}</Text>
+//               <View style={[
+//                 styles.statusBadge,
+//                 application.status === "Pending" ? [styles.activeBadge, { backgroundColor: "#fef3c7" }] :
+//                   application.status === "Shortlisted" ? [styles.activeBadge, { backgroundColor: "#e8f0f5" }] :
+//                     [styles.closedBadge, { backgroundColor: "#fef2f2" }]
+//               ]}>
+//                 <Text style={[
+//                   styles.statusText,
+//                   application.status === "Pending" ? { color: "#d97706" } :
+//                     application.status === "Shortlisted" ? { color: "#193648" } :
+//                       { color: "#dc2626" }
+//                 ]}>
+//                   {application.status}
+//                 </Text>
+//               </View>
+//             </View>
+//             <View style={styles.listItemActions}>
+//               <TouchableOpacity style={[styles.viewButton, { backgroundColor: "#e8f0f5" }]}>
+//                 <Ionicons name="eye-outline" size={18} color="#193648" />
+//                 <Text style={[styles.viewButtonText, { color: "#193648" }]}>View</Text>
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         ))}
+
+//         <View style={styles.statsCard}>
+//           <Text style={styles.statsTitle}>Applications Summary</Text>
+//           <View style={styles.statsGrid}>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>3</Text>
+//               <Text style={styles.statLabel}>Total</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>1</Text>
+//               <Text style={styles.statLabel}>Pending</Text>
+//             </View>
+//             <View style={styles.statItem}>
+//               <Text style={styles.statNumber}>1</Text>
+//               <Text style={styles.statLabel}>Shortlisted</Text>
+//             </View>
+//           </View>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- COMPLETE PROFILE MANAGEMENT SCREEN ---
+// function ProfileScreen() {
+//   const navigation = useNavigation();
+//   const [profileData, setProfileData] = useState({
+//     companyName: 'Tech Solutions Ltd',
+//     industryType: 'IT & Software',
+//     companySize: '51-200 employees',
+//     foundedYear: '2018',
+//     website: 'https://techsolutions.com',
+//     email: 'contact@techsolutions.com',
+//     phone: '+92 300 1234567',
+//     address: '123 Main Street, Sector G',
+//     city: 'Islamabad',
+//     country: 'Pakistan',
+//     aboutUs: 'We are a leading software development company specializing in web and mobile applications.',
+//     tags: ['Web Development', 'Mobile Apps', 'AI/ML', 'Cloud Solutions'],
+//     newTag: '',
+//     linkedin: 'https://linkedin.com/company/tech-solutions',
+//     twitter: 'https://twitter.com/techsolutions',
+//     facebook: '',
+//     otherSocial: '',
+//     collaborationTypes: ['Internships', 'Research Projects'],
+//     preferredUniversities: ['Riphah University', 'NUST']
+//   });
+
+//   const [logo, setLogo] = useState("https://via.placeholder.com/100");
+//   const [isLoading, setIsLoading] = useState(false);
+//   const [errors, setErrors] = useState<any>({});
+
+//   const industryTypes = ['IT & Software', 'Healthcare', 'Manufacturing', 'Education', 'Finance', 'Retail', 'Other'];
+//   const companySizes = ['1-50 employees', '51-200 employees', '201-1000 employees', '1000+ employees'];
+//   const countries = ['Pakistan', 'USA', 'UK', 'UAE', 'Canada', 'Australia', 'Other'];
+//   const collaborationOptions = ['Internships', 'Research Projects', 'Advisory Board', 'Workshops', 'Job Placements'];
+//   const universityOptions = ['Riphah University', 'NUST', 'FAST', 'LUMS', 'UET', 'Other'];
+
+//   const handleInputChange = (field: string, value: any) => {
+//     setProfileData(prev => ({
+//       ...prev,
+//       [field]: value
+//     }));
+
+//     if (errors[field]) {
+//       setErrors((prev: any) => ({
+//         ...prev,
+//         [field]: ''
+//       }));
+//     }
+//   };
+
+//   const handleAddTag = () => {
+//     if (profileData.newTag.trim() && !profileData.tags.includes(profileData.newTag.trim())) {
+//       setProfileData(prev => ({
+//         ...prev,
+//         tags: [...prev.tags, prev.newTag.trim()],
+//         newTag: ''
+//       }));
+//     }
+//   };
+
+//   const handleRemoveTag = (tagToRemove: string) => {
+//     setProfileData(prev => ({
+//       ...prev,
+//       tags: prev.tags.filter(tag => tag !== tagToRemove)
+//     }));
+//   };
+
+//   const pickImage = async () => {
+//     try {
+//       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+//       if (status !== 'granted') {
+//         alert('Sorry, we need camera roll permissions to make this work!');
+//         return;
+//       }
+
+//       const result = await ImagePicker.launchImageLibraryAsync({
+//         mediaTypes: ImagePicker.MediaTypeOptions.Images,
+//         allowsEditing: true,
+//         aspect: [1, 1],
+//         quality: 1,
+//       });
+
+//       if (!result.canceled) {
+//         setLogo(result.assets[0].uri);
+//       }
+//     } catch (error) {
+//       console.log('Error picking image:', error);
+//     }
+//   };
+
+//   const validateForm = () => {
+//     const newErrors: any = {};
+
+//     if (!profileData.companyName.trim()) newErrors.companyName = 'Company name is required';
+//     if (!profileData.email.trim()) newErrors.email = 'Email is required';
+//     else if (!/\S+@\S+\.\S+/.test(profileData.email)) newErrors.email = 'Email is invalid';
+//     if (!profileData.phone.trim()) newErrors.phone = 'Phone is required';
+//     if (profileData.website && !/^https?:\/\/.+/.test(profileData.website)) {
+//       newErrors.website = 'Please enter a valid URL';
+//     }
+
+//     setErrors(newErrors);
+//     return Object.keys(newErrors).length === 0;
+//   };
+
+//   const handleSave = async () => {
+//     if (!validateForm()) return;
+
+//     setIsLoading(true);
+
+//     try {
+//       await new Promise(resolve => setTimeout(resolve, 2000));
+//       alert('Profile updated successfully!');
+//       navigation.goBack();
+//     } catch (error) {
+//       alert('Error updating profile. Please try again.');
+//     } finally {
+//       setIsLoading(false);
+//     }
+//   };
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Company Profile</Text>
+//         <TouchableOpacity
+//           onPress={handleSave}
+//           disabled={isLoading}
+//         >
+//           <Text style={[styles.saveButton, isLoading && styles.saveButtonDisabled]}>
+//             {isLoading ? 'Saving...' : 'Save'}
+//           </Text>
+//         </TouchableOpacity>
+//       </View>
+
+//       <ScrollView style={styles.profileScrollContainer} showsVerticalScrollIndicator={false}>
+//         <View style={styles.profileSection}>
+//           <Text style={styles.sectionTitle}>Company Information</Text>
+
+//           <View style={styles.logoContainer}>
+//             <TouchableOpacity onPress={pickImage} style={styles.profileImageContainer}>
+//               <Image
+//                 source={{ uri: logo }}
+//                 style={styles.profileImage}
+//               />
+//               <View style={styles.cameraIcon}>
+//                 <Ionicons name="camera" size={16} color="#fff" />
+//               </View>
+//             </TouchableOpacity>
+//             <Text style={styles.uploadText}>Tap to upload logo</Text>
+//           </View>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Company Name *</Text>
+//               <TextInput
+//                 value={profileData.companyName}
+//                 onChangeText={(value) => handleInputChange('companyName', value)}
+//                 style={[styles.input, errors.companyName && styles.inputError]}
+//                 placeholder="Enter company name"
+//               />
+//               {errors.companyName && (
+//                 <Text style={styles.errorText}>{errors.companyName}</Text>
+//               )}
+//             </View>
+//           </View>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Industry Type</Text>
+//               <View style={styles.pickerContainer}>
+//                 <Text style={styles.pickerText}>
+//                   {profileData.industryType || 'Select industry'}
+//                 </Text>
+//                 <Ionicons name="chevron-down" size={20} color="#6b7280" />
+//               </View>
+//             </View>
+
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Company Size</Text>
+//               <View style={styles.pickerContainer}>
+//                 <Text style={styles.pickerText}>
+//                   {profileData.companySize || 'Select size'}
+//                 </Text>
+//                 <Ionicons name="chevron-down" size={20} color="#6b7280" />
+//               </View>
+//             </View>
+//           </View>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Founded Year</Text>
+//               <TextInput
+//                 value={profileData.foundedYear}
+//                 onChangeText={(value) => handleInputChange('foundedYear', value)}
+//                 style={styles.input}
+//                 placeholder="e.g., 2018"
+//                 keyboardType="numeric"
+//               />
+//             </View>
+
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Website</Text>
+//               <TextInput
+//                 value={profileData.website}
+//                 onChangeText={(value) => handleInputChange('website', value)}
+//                 style={[styles.input, errors.website && styles.inputError]}
+//                 placeholder="https://example.com"
+//               />
+//               {errors.website && (
+//                 <Text style={styles.errorText}>{errors.website}</Text>
+//               )}
+//             </View>
+//           </View>
+//         </View>
+
+//         <View style={styles.profileSection}>
+//           <Text style={styles.sectionTitle}>Contact Details</Text>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Email Address *</Text>
+//               <TextInput
+//                 value={profileData.email}
+//                 onChangeText={(value) => handleInputChange('email', value)}
+//                 style={[styles.input, errors.email && styles.inputError]}
+//                 placeholder="contact@company.com"
+//                 keyboardType="email-address"
+//               />
+//               {errors.email && (
+//                 <Text style={styles.errorText}>{errors.email}</Text>
+//               )}
+//             </View>
+
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Phone Number *</Text>
+//               <TextInput
+//                 value={profileData.phone}
+//                 onChangeText={(value) => handleInputChange('phone', value)}
+//                 style={[styles.input, errors.phone && styles.inputError]}
+//                 placeholder="+92 300 1234567"
+//                 keyboardType="phone-pad"
+//               />
+//               {errors.phone && (
+//                 <Text style={styles.errorText}>{errors.phone}</Text>
+//               )}
+//             </View>
+//           </View>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Address</Text>
+//               <TextInput
+//                 value={profileData.address}
+//                 onChangeText={(value) => handleInputChange('address', value)}
+//                 style={styles.input}
+//                 placeholder="Street address"
+//               />
+//             </View>
+//           </View>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>City</Text>
+//               <TextInput
+//                 value={profileData.city}
+//                 onChangeText={(value) => handleInputChange('city', value)}
+//                 style={styles.input}
+//                 placeholder="City"
+//               />
+//             </View>
+
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Country</Text>
+//               <View style={styles.pickerContainer}>
+//                 <Text style={styles.pickerText}>
+//                   {profileData.country || 'Select country'}
+//                 </Text>
+//                 <Ionicons name="chevron-down" size={20} color="#6b7280" />
+//               </View>
+//             </View>
+//           </View>
+//         </View>
+
+//         <View style={styles.profileSection}>
+//           <Text style={styles.sectionTitle}>Company Description</Text>
+
+//           <View style={styles.formGroup}>
+//             <Text style={styles.label}>About Us</Text>
+//             <TextInput
+//               value={profileData.aboutUs}
+//               onChangeText={(value) => handleInputChange('aboutUs', value)}
+//               style={[styles.input, styles.textArea]}
+//               placeholder="Describe your company mission, values, and specializations..."
+//               multiline
+//               numberOfLines={4}
+//               maxLength={500}
+//             />
+//             <Text style={styles.charCount}>
+//               {profileData.aboutUs.length}/500 characters
+//             </Text>
+//           </View>
+
+//           <View style={styles.formGroup}>
+//             <Text style={styles.label}>Skills & Specializations</Text>
+//             <View style={styles.tagsContainer}>
+//               {profileData.tags.map((tag, index) => (
+//                 <View key={index} style={styles.tag}>
+//                   <Text style={styles.tagText}>{tag}</Text>
+//                   <TouchableOpacity onPress={() => handleRemoveTag(tag)}>
+//                     <Ionicons name="close" size={16} color="#193648" />
+//                   </TouchableOpacity>
+//                 </View>
+//               ))}
+//             </View>
+//             <View style={styles.tagInputContainer}>
+//               <TextInput
+//                 value={profileData.newTag}
+//                 onChangeText={(value) => handleInputChange('newTag', value)}
+//                 style={styles.tagInput}
+//                 placeholder="Add specialization (e.g., Web Development)"
+//                 onSubmitEditing={handleAddTag}
+//               />
+//               <TouchableOpacity style={styles.addTagButton} onPress={handleAddTag}>
+//                 <Text style={styles.addTagText}>Add</Text>
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         </View>
+
+//         <View style={styles.profileSection}>
+//           <Text style={styles.sectionTitle}>Social Media Links</Text>
+
+//           <View style={styles.formGroup}>
+//             <Text style={styles.label}>LinkedIn</Text>
+//             <TextInput
+//               value={profileData.linkedin}
+//               onChangeText={(value) => handleInputChange('linkedin', value)}
+//               style={styles.input}
+//               placeholder="https://linkedin.com/company/..."
+//             />
+//           </View>
+
+//           <View style={styles.formGroup}>
+//             <Text style={styles.label}>Twitter</Text>
+//             <TextInput
+//               value={profileData.twitter}
+//               onChangeText={(value) => handleInputChange('twitter', value)}
+//               style={styles.input}
+//               placeholder="https://twitter.com/..."
+//             />
+//           </View>
+
+//           <View style={styles.formRow}>
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Facebook</Text>
+//               <TextInput
+//                 value={profileData.facebook}
+//                 onChangeText={(value) => handleInputChange('facebook', value)}
+//                 style={styles.input}
+//                 placeholder="https://facebook.com/..."
+//               />
+//             </View>
+
+//             <View style={styles.formGroup}>
+//               <Text style={styles.label}>Other</Text>
+//               <TextInput
+//                 value={profileData.otherSocial}
+//                 onChangeText={(value) => handleInputChange('otherSocial', value)}
+//                 style={styles.input}
+//                 placeholder="https://..."
+//               />
+//             </View>
+//           </View>
+//         </View>
+
+//         <View style={styles.profileSection}>
+//           <Text style={styles.sectionTitle}>Partnership Preferences</Text>
+
+//           <View style={styles.formGroup}>
+//             <Text style={styles.label}>Preferred Collaboration Types</Text>
+//             <View style={styles.checkboxContainer}>
+//               {collaborationOptions.map(option => (
+//                 <TouchableOpacity
+//                   key={option}
+//                   style={styles.checkboxItem}
+//                   onPress={() => {
+//                     const updated = profileData.collaborationTypes.includes(option)
+//                       ? profileData.collaborationTypes.filter(item => item !== option)
+//                       : [...profileData.collaborationTypes, option];
+//                     handleInputChange('collaborationTypes', updated);
+//                   }}
+//                 >
+//                   <View style={[
+//                     styles.checkbox,
+//                     profileData.collaborationTypes.includes(option) && styles.checkboxChecked
+//                   ]}>
+//                     {profileData.collaborationTypes.includes(option) && (
+//                       <Ionicons name="checkmark" size={16} color="#fff" />
+//                     )}
+//                   </View>
+//                   <Text style={styles.checkboxLabel}>{option}</Text>
+//                 </TouchableOpacity>
+//               ))}
+//             </View>
+//           </View>
+
+//           <View style={styles.formGroup}>
+//             <Text style={styles.label}>Preferred Universities</Text>
+//             <View style={styles.checkboxContainer}>
+//               {universityOptions.map(university => (
+//                 <TouchableOpacity
+//                   key={university}
+//                   style={styles.checkboxItem}
+//                   onPress={() => {
+//                     const updated = profileData.preferredUniversities.includes(university)
+//                       ? profileData.preferredUniversities.filter(item => item !== university)
+//                       : [...profileData.preferredUniversities, university];
+//                     handleInputChange('preferredUniversities', updated);
+//                   }}
+//                 >
+//                   <View style={[
+//                     styles.checkbox,
+//                     profileData.preferredUniversities.includes(university) && styles.checkboxChecked
+//                   ]}>
+//                     {profileData.preferredUniversities.includes(university) && (
+//                       <Ionicons name="checkmark" size={16} color="#fff" />
+//                     )}
+//                   </View>
+//                   <Text style={styles.checkboxLabel}>{university}</Text>
+//                 </TouchableOpacity>
+//               ))}
+//             </View>
+//           </View>
+//         </View>
+
+//         <View style={styles.profileSection}>
+//           <TouchableOpacity
+//             onPress={handleSave}
+//             disabled={isLoading}
+//             style={[styles.saveAllButton, isLoading && styles.saveAllButtonDisabled]}
+//           >
+//             <Text style={styles.saveAllButtonText}>
+//               {isLoading ? 'Saving Changes...' : 'Save All Changes'}
+//             </Text>
+//           </TouchableOpacity>
+
+//           <TouchableOpacity style={styles.cancelButton} onPress={() => navigation.goBack()}>
+//             <Text style={styles.cancelButtonText}>Cancel</Text>
+//           </TouchableOpacity>
+
+//           <TouchableOpacity style={styles.deleteButton}>
+//             <Text style={styles.deleteButtonText}>Delete Account</Text>
+//           </TouchableOpacity>
+//         </View>
+
+//         <View style={styles.bottomSpace} />
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- Messages Main Screen ---
+// function MessagesScreen() {
+//   const navigation = useNavigation();
+//   const [searchQuery, setSearchQuery] = useState("");
+//   const [activeTab, setActiveTab] = useState("all");
+
+//   const [conversations, setConversations] = useState([
+//     {
+//       id: 1,
+//       name: "Ali Ahmed",
+//       type: "student",
+//       avatar: "https://via.placeholder.com/60",
+//       lastMessage: "Thank you for considering my application!",
+//       timestamp: "10:30 AM",
+//       unread: 2,
+//       isOnline: true
+//     },
+//     {
+//       id: 2,
+//       name: "Riphah University",
+//       type: "university",
+//       avatar: "https://via.placeholder.com/60/193648/ffffff?text=R",
+//       lastMessage: "Meeting scheduled for next week",
+//       timestamp: "Yesterday",
+//       unread: 0,
+//       isOnline: false
+//     },
+//     {
+//       id: 3,
+//       name: "Sara Khan",
+//       type: "student",
+//       avatar: "https://via.placeholder.com/60",
+//       lastMessage: "When can I expect feedback on my project?",
+//       timestamp: "Yesterday",
+//       unread: 1,
+//       isOnline: true
+//     }
+//   ]);
+
+//   const filteredConversations = conversations.filter(conv => {
+//     const matchesSearch = conv.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+//       conv.lastMessage.toLowerCase().includes(searchQuery.toLowerCase());
+
+//     if (activeTab === "all") return matchesSearch;
+//     if (activeTab === "students") return matchesSearch && conv.type === "student";
+//     if (activeTab === "universities") return matchesSearch && conv.type === "university";
+
+//     return matchesSearch;
+//   });
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>Messages</Text>
+//         <TouchableOpacity>
+//           <Ionicons name="filter-outline" size={24} color="#193648" />
+//         </TouchableOpacity>
+//       </View>
+
+//       <View style={styles.searchContainer}>
+//         <View style={styles.searchInputContainer}>
+//           <Ionicons name="search" size={20} color="#6b7280" style={styles.searchIcon} />
+//           <TextInput
+//             style={styles.searchInput}
+//             placeholder="Search messages or people..."
+//             value={searchQuery}
+//             onChangeText={setSearchQuery}
+//           />
+//           {searchQuery.length > 0 && (
+//             <TouchableOpacity onPress={() => setSearchQuery("")}>
+//               <Ionicons name="close-circle" size={20} color="#6b7280" />
+//             </TouchableOpacity>
+//           )}
+//         </View>
+//       </View>
+
+//       <View style={styles.tabContainer}>
+//         <TouchableOpacity
+//           style={[styles.tab, activeTab === "all" && styles.activeTab]}
+//           onPress={() => setActiveTab("all")}
+//         >
+//           <Text style={[styles.tabText, activeTab === "all" && styles.activeTabText]}>
+//             All Chats
+//           </Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={[styles.tab, activeTab === "students" && styles.activeTab]}
+//           onPress={() => setActiveTab("students")}
+//         >
+//           <Text style={[styles.tabText, activeTab === "students" && styles.activeTabText]}>
+//             Students
+//           </Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={[styles.tab, activeTab === "universities" && styles.activeTab]}
+//           onPress={() => setActiveTab("universities")}
+//         >
+//           <Text style={[styles.tabText, activeTab === "universities" && styles.activeTabText]}>
+//             Universities
+//           </Text>
+//         </TouchableOpacity>
+//       </View>
+
+//       <FlatList
+//         data={filteredConversations}
+//         keyExtractor={(item) => item.id.toString()}
+//         showsVerticalScrollIndicator={false}
+//         contentContainerStyle={styles.listContainer}
+//         renderItem={({ item }) => (
+//           <TouchableOpacity
+//             style={styles.conversationItem}
+//             onPress={() => navigation.navigate("ChatScreen", { conversation: item })}
+//           >
+//             <View style={styles.avatarContainer}>
+//               <Image source={{ uri: item.avatar }} style={styles.avatar} />
+//               {item.isOnline && <View style={styles.onlineIndicator} />}
+//             </View>
+
+//             <View style={styles.conversationContent}>
+//               <View style={styles.conversationHeader}>
+//                 <Text style={styles.conversationName}>{item.name}</Text>
+//                 <Text style={styles.timestamp}>{item.timestamp}</Text>
+//               </View>
+
+//               <View style={styles.conversationFooter}>
+//                 <View style={styles.messageInfo}>
+//                   <Ionicons
+//                     name={item.type === "student" ? "person" : "business"}
+//                     size={14}
+//                     color="#6b7280"
+//                     style={styles.typeIcon}
+//                   />
+//                   <Text style={styles.lastMessage} numberOfLines={1}>
+//                     {item.lastMessage}
+//                   </Text>
+//                 </View>
+
+//                 {item.unread > 0 && (
+//                   <View style={styles.unreadBadge}>
+//                     <Text style={styles.unreadText}>{item.unread}</Text>
+//                   </View>
+//                 )}
+//               </View>
+//             </View>
+//           </TouchableOpacity>
+//         )}
+//         ListEmptyComponent={
+//           <View style={styles.emptyContainer}>
+//             <Ionicons name="chatbubble-ellipses-outline" size={80} color="#d1d5db" />
+//             <Text style={styles.emptyTitle}>No conversations</Text>
+//             <Text style={styles.emptySubtitle}>
+//               {activeTab === "all"
+//                 ? "Start a conversation with students or universities"
+//                 : `No ${activeTab} conversations found`}
+//             </Text>
+//           </View>
+//         }
+//       />
+
+//       <TouchableOpacity
+//         style={styles.newMessageButton}
+//         onPress={() => navigation.navigate("NewMessage")}
+//       >
+//         <Ionicons name="add" size={24} color="#fff" />
+//       </TouchableOpacity>
+//     </View>
+//   );
+// }
+
+// // --- Individual Chat Screen ---
+// function ChatScreen({ route }: any) {
+//   const navigation = useNavigation();
+//   const { conversation } = route.params;
+//   const [message, setMessage] = useState("");
+//   const [messages, setMessages] = useState([
+//     {
+//       id: 1,
+//       text: "Hello! I'm interested in the Frontend Developer internship.",
+//       sender: "them",
+//       timestamp: new Date(Date.now() - 3600000),
+//       read: true
+//     },
+//     {
+//       id: 2,
+//       text: "Hi Ali! Thanks for your interest. Can you tell me more about your experience with React?",
+//       sender: "me",
+//       timestamp: new Date(Date.now() - 3500000),
+//       read: true
+//     },
+//     {
+//       id: 3,
+//       text: "I have 2 years of experience with React and have built several projects including a task management app and e-commerce website.",
+//       sender: "them",
+//       timestamp: new Date(Date.now() - 3400000),
+//       read: true
+//     }
+//   ]);
+
+//   const sendMessage = () => {
+//     if (message.trim().length === 0) return;
+
+//     const newMessage = {
+//       id: messages.length + 1,
+//       text: message,
+//       sender: "me",
+//       timestamp: new Date(),
+//       read: false
+//     };
+
+//     setMessages([...messages, newMessage]);
+//     setMessage("");
+//   };
+
+//   const formatTime = (date: Date) => {
+//     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+//   };
+
+//   return (
+//     <KeyboardAvoidingView
+//       style={styles.screenContainer}
+//       behavior={Platform.OS === "ios" ? "padding" : "height"}
+//     >
+//       <View style={styles.chatHeader}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={24} color="#193648" />
+//         </TouchableOpacity>
+
+//         <View style={styles.chatHeaderInfo}>
+//           <Image source={{ uri: conversation.avatar }} style={styles.chatAvatar} />
+//           <View style={styles.chatHeaderText}>
+//             <Text style={styles.chatName}>{conversation.name}</Text>
+//             <Text style={styles.chatStatus}>
+//               {conversation.isOnline ? "Online" : "Offline"}
+//             </Text>
+//           </View>
+//         </View>
+
+//         <View style={styles.headerActions}>
+//           <TouchableOpacity style={styles.headerAction}>
+//             <Ionicons name="call-outline" size={20} color="#193648" />
+//           </TouchableOpacity>
+//           <TouchableOpacity style={styles.headerAction}>
+//             <Ionicons name="videocam-outline" size={20} color="#193648" />
+//           </TouchableOpacity>
+//           <TouchableOpacity style={styles.headerAction}>
+//             <Ionicons name="information-circle-outline" size={20} color="#193648" />
+//           </TouchableOpacity>
+//         </View>
+//       </View>
+
+//       <FlatList
+//         data={messages}
+//         keyExtractor={(item) => item.id.toString()}
+//         showsVerticalScrollIndicator={false}
+//         contentContainerStyle={styles.messagesContainer}
+//         inverted={false}
+//         renderItem={({ item }) => (
+//           <View style={[
+//             styles.messageBubble,
+//             item.sender === "me" ? styles.myMessage : styles.theirMessage
+//           ]}>
+//             <Text style={[
+//               styles.messageText,
+//               item.sender === "me" ? styles.myMessageText : styles.theirMessageText
+//             ]}>
+//               {item.text}
+//             </Text>
+//             <Text style={styles.messageTime}>
+//               {formatTime(item.timestamp)}
+//             </Text>
+//           </View>
+//         )}
+//       />
+
+//       <View style={styles.inputContainer}>
+//         <TouchableOpacity style={styles.attachmentButton}>
+//           <Ionicons name="attach" size={24} color="#6b7280" />
+//         </TouchableOpacity>
+
+//         <TextInput
+//           style={styles.messageInput}
+//           placeholder="Type a message..."
+//           value={message}
+//           onChangeText={setMessage}
+//           multiline
+//           maxLength={500}
+//         />
+
+//         <TouchableOpacity
+//           style={[styles.sendButton, !message && styles.sendButtonDisabled]}
+//           onPress={sendMessage}
+//           disabled={!message}
+//         >
+//           <Ionicons
+//             name="send"
+//             size={20}
+//             color={message ? "#fff" : "#9ca3af"}
+//           />
+//         </TouchableOpacity>
+//       </View>
+//     </KeyboardAvoidingView>
+//   );
+// }
+
+// // --- New Message Screen ---
+// function NewMessageScreen() {
+//   const navigation = useNavigation();
+//   const [searchQuery, setSearchQuery] = useState("");
+
+//   const [users, setUsers] = useState([
+//     {
+//       id: 1,
+//       name: "Ali Ahmed",
+//       type: "student",
+//       avatar: "https://via.placeholder.com/60",
+//       status: "Computer Science Student",
+//       isOnline: true
+//     },
+//     {
+//       id: 2,
+//       name: "Sara Khan",
+//       type: "student",
+//       avatar: "https://via.placeholder.com/60",
+//       status: "Software Engineering",
+//       isOnline: false
+//     },
+//     {
+//       id: 3,
+//       name: "Riphah University",
+//       type: "university",
+//       avatar: "https://via.placeholder.com/60/193648/ffffff?text=R",
+//       status: "Collaboration Partner",
+//       isOnline: true
+//     }
+//   ]);
+
+//   const filteredUsers = users.filter(user =>
+//     user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+//     user.status.toLowerCase().includes(searchQuery.toLowerCase())
+//   );
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>New Message</Text>
+//         <View style={{ width: 24 }} />
+//       </View>
+
+//       <View style={styles.searchContainer}>
+//         <View style={styles.searchInputContainer}>
+//           <Ionicons name="search" size={20} color="#6b7280" style={styles.searchIcon} />
+//           <TextInput
+//             style={styles.searchInput}
+//             placeholder="Search students or universities..."
+//             value={searchQuery}
+//             onChangeText={setSearchQuery}
+//           />
+//         </View>
+//       </View>
+
+//       <FlatList
+//         data={filteredUsers}
+//         keyExtractor={(item) => item.id.toString()}
+//         showsVerticalScrollIndicator={false}
+//         contentContainerStyle={styles.listContainer}
+//         renderItem={({ item }) => (
+//           <TouchableOpacity
+//             style={styles.userItem}
+//             onPress={() => navigation.navigate("ChatScreen", {
+//               conversation: {
+//                 ...item,
+//                 lastMessage: "",
+//                 timestamp: "Now",
+//                 unread: 0
+//               }
+//             })}
+//           >
+//             <View style={styles.avatarContainer}>
+//               <Image source={{ uri: item.avatar }} style={styles.avatar} />
+//               {item.isOnline && <View style={styles.onlineIndicator} />}
+//             </View>
+
+//             <View style={styles.userContent}>
+//               <Text style={styles.userName}>{item.name}</Text>
+//               <Text style={styles.userStatus}>{item.status}</Text>
+//             </View>
+
+//             <View style={styles.userType}>
+//               <Ionicons
+//                 name={item.type === "student" ? "person" : "business"}
+//                 size={16}
+//                 color="#6b7280"
+//               />
+//               <Text style={styles.userTypeText}>
+//                 {item.type === "student" ? "Student" : "University"}
+//               </Text>
+//             </View>
+//           </TouchableOpacity>
+//         )}
+//         ListEmptyComponent={
+//           <View style={styles.emptyContainer}>
+//             <Ionicons name="search-outline" size={80} color="#d1d5db" />
+//             <Text style={styles.emptyTitle}>No users found</Text>
+//             <Text style={styles.emptySubtitle}>
+//               Try searching with different keywords
+//             </Text>
+//           </View>
+//         }
+//       />
+//     </View>
+//   );
+// }
+
+// // --- AI Chatbot Screen ---
+// function AIChatbotScreen() {
+//   const navigation = useNavigation();
+//   const [message, setMessage] = useState("");
+//   const [messages, setMessages] = useState([
+//     {
+//       id: 1,
+//       text: "Hello! I'm your AI Assistant. I can help you with internship management, project collaboration, MoU tracking, and more. How can I assist you today?",
+//       sender: "ai",
+//       timestamp: new Date(),
+//     }
+//   ]);
+//   const [isTyping, setIsTyping] = useState(false);
+
+//   const aiResponses = [
+//     "I can help you create a new internship posting. What position are you looking to fill?",
+//     "For project collaborations, I recommend connecting with universities that have relevant research departments.",
+//     "I can check your MoU status and send renewal reminders. Would you like me to do that?",
+//     "You have 3 active internships and 2 ongoing projects. Would you like detailed reports?",
+//     "I can help you analyze applicant data to find the best candidates for your opportunities.",
+//     "For better collaboration, consider scheduling advisory board meetings with your partner universities.",
+//     "I notice you have some draft internships. Would you like to complete and publish them?",
+//     "Let me help you optimize your company profile to attract more students and universities."
+//   ];
+
+//   const sendMessage = () => {
+//     if (message.trim().length === 0) return;
+
+//     const userMessage = {
+//       id: messages.length + 1,
+//       text: message,
+//       sender: "user",
+//       timestamp: new Date(),
+//     };
+
+//     setMessages(prev => [...prev, userMessage]);
+//     setMessage("");
+//     setIsTyping(true);
+
+//     setTimeout(() => {
+//       const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+//       const aiMessage = {
+//         id: messages.length + 2,
+//         text: randomResponse,
+//         sender: "ai",
+//         timestamp: new Date(),
+//       };
+//       setMessages(prev => [...prev, aiMessage]);
+//       setIsTyping(false);
+//     }, 1500);
+//   };
+
+//   const quickActions = [
+//     { icon: "briefcase-outline", text: "Post Internship", action: "post_internship" },
+//     { icon: "folder-outline", text: "Create Project", action: "create_project" },
+//     { icon: "document-text-outline", text: "Check MoUs", action: "check_mous" },
+//     { icon: "analytics-outline", text: "View Reports", action: "view_reports" },
+//   ];
+
+//   const handleQuickAction = (action: string) => {
+//     let actionText = "";
+//     switch (action) {
+//       case "post_internship":
+//         actionText = "I want to post a new internship. Can you guide me?";
+//         break;
+//       case "create_project":
+//         actionText = "Help me create a new collaboration project.";
+//         break;
+//       case "check_mous":
+//         actionText = "Show me my current MoU status and renewals.";
+//         break;
+//       case "view_reports":
+//         actionText = "I want to see analytics and performance reports.";
+//         break;
+//     }
+//     setMessage(actionText);
+//   };
+
+//   const formatTime = (date: Date) => {
+//     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+//   };
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}>
+//           <Ionicons name="arrow-back-outline" size={28} color="#193648" />
+//         </TouchableOpacity>
+//         <View style={styles.aiHeaderInfo}>
+//           <View style={styles.aiAvatar}>
+//             <Ionicons name="sparkles" size={24} color="#193648" />
+//           </View>
+//           <View>
+//             <Text style={styles.headerTitle}>AI Assistant</Text>
+//             <Text style={styles.aiStatus}>
+//               {isTyping ? "Typing..." : "Online"}
+//             </Text>
+//           </View>
+//         </View>
+//         <TouchableOpacity>
+//           <Ionicons name="ellipsis-vertical" size={20} color="#193648" />
+//         </TouchableOpacity>
+//       </View>
+
+//       <ScrollView
+//         horizontal
+//         showsHorizontalScrollIndicator={false}
+//         style={styles.quickActionsContainer}
+//         contentContainerStyle={styles.quickActionsContent}
+//       >
+//         {quickActions.map((action, index) => (
+//           <TouchableOpacity
+//             key={index}
+//             style={styles.quickAction}
+//             onPress={() => handleQuickAction(action.action)}
+//           >
+//             <View style={styles.quickActionIcon}>
+//               <Ionicons name={action.icon as any} size={20} color="#193648" />
+//             </View>
+//             <Text style={styles.quickActionText}>{action.text}</Text>
+//           </TouchableOpacity>
+//         ))}
+//       </ScrollView>
+
+//       <FlatList
+//         data={messages}
+//         keyExtractor={(item) => item.id.toString()}
+//         showsVerticalScrollIndicator={false}
+//         contentContainerStyle={styles.aiMessagesContainer}
+//         inverted={false}
+//         renderItem={({ item }) => (
+//           <View style={[
+//             styles.aiMessageBubble,
+//             item.sender === "user" ? styles.aiMyMessage : styles.aiTheirMessage
+//           ]}>
+//             {item.sender === "ai" && (
+//               <View style={styles.aiMessageAvatar}>
+//                 <Ionicons name="sparkles" size={16} color="#193648" />
+//               </View>
+//             )}
+//             <View style={styles.aiMessageContent}>
+//               <Text style={[
+//                 styles.aiMessageText,
+//                 item.sender === "user" ? styles.aiMyMessageText : styles.aiTheirMessageText
+//               ]}>
+//                 {item.text}
+//               </Text>
+//               <Text style={styles.aiMessageTime}>
+//                 {formatTime(item.timestamp)}
+//               </Text>
+//             </View>
+//             {item.sender === "user" && (
+//               <View style={styles.aiMessageAvatar}>
+//                 <Ionicons name="person" size={16} color="#193648" />
+//               </View>
+//             )}
+//           </View>
+//         )}
+//         ListFooterComponent={
+//           isTyping && (
+//             <View style={[styles.aiMessageBubble, styles.aiTheirMessage]}>
+//               <View style={styles.aiMessageAvatar}>
+//                 <Ionicons name="sparkles" size={16} color="#193648" />
+//               </View>
+//               <View style={styles.aiMessageContent}>
+//                 <View style={styles.typingIndicator}>
+//                   <View style={styles.typingDot} />
+//                   <View style={styles.typingDot} />
+//                   <View style={styles.typingDot} />
+//                 </View>
+//               </View>
+//             </View>
+//           )
+//         }
+//       />
+
+//       <View style={styles.aiInputContainer}>
+//         <TouchableOpacity style={styles.aiAttachmentButton}>
+//           <Ionicons name="add-circle-outline" size={24} color="#6b7280" />
+//         </TouchableOpacity>
+
+//         <TextInput
+//           style={styles.aiMessageInput}
+//           placeholder="Ask me anything about internships, projects, or collaborations..."
+//           value={message}
+//           onChangeText={setMessage}
+//           multiline
+//           maxLength={500}
+//         />
+
+//         <TouchableOpacity
+//           style={[styles.aiSendButton, !message && styles.aiSendButtonDisabled]}
+//           onPress={sendMessage}
+//           disabled={!message}
+//         >
+//           <Ionicons
+//             name="send"
+//             size={20}
+//             color={message ? "#fff" : "#9ca3af"}
+//           />
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   );
+// }
+
+// // --- UPDATED CUSTOM DRAWER CONTENT WITH PROFILE PICTURE ---
+// function CustomDrawerContent(props: any) {
+//   const [profileImage, setProfileImage] = useState("https://via.placeholder.com/100");
+//   const [companyName, setCompanyName] = useState("Tech Solutions Ltd.");
+//   const [isActive, setIsActive] = useState(true);
+
+//   const pickImage = async () => {
+//     try {
+//       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+//       if (status !== 'granted') {
+//         alert('Sorry, we need camera roll permissions to make this work!');
+//         return;
+//       }
+
+//       const result = await ImagePicker.launchImageLibraryAsync({
+//         mediaTypes: ImagePicker.MediaTypeOptions.Images,
+//         allowsEditing: true,
+//         aspect: [1, 1],
+//         quality: 1,
+//       });
+
+//       if (!result.canceled) {
+//         setProfileImage(result.assets[0].uri);
+//       }
+//     } catch (error) {
+//       console.log('Error picking image:', error);
+//     }
+//   };
+
+//   const toggleStatus = () => {
+//     setIsActive(!isActive);
+//   };
+
+//   return (
+//     <DrawerContentScrollView {...props}>
+//       <View style={styles.drawerHeader}>
+//         <TouchableOpacity onPress={pickImage} style={styles.profileImageContainer}>
+//           <Image
+//             source={{ uri: profileImage }}
+//             style={styles.profileImage}
+//           />
+//           <View style={styles.cameraIcon}>
+//             <Ionicons name="camera" size={16} color="#fff" />
+//           </View>
+//         </TouchableOpacity>
+
+//         <Text style={styles.companyName}>{companyName}</Text>
+
+//         <View style={styles.statusContainer}>
+//           <TouchableOpacity
+//             style={[styles.statusButton, isActive ? [styles.activeStatus, { backgroundColor: "#e8f0f5" }] : styles.inactiveStatus]}
+//             onPress={toggleStatus}
+//           >
+//             <View style={[styles.statusDot, isActive ? [styles.activeDot, { backgroundColor: "#193648" }] : styles.inactiveDot]} />
+//             <Text style={[styles.statusText, isActive ? [styles.activeStatusText, { color: "#193648" }] : styles.inactiveStatusText]}>
+//               {isActive ? 'Active' : 'Inactive'}
+//             </Text>
+//           </TouchableOpacity>
+//         </View>
+
+//         <View style={styles.companyInfo}>
+//           <View style={styles.infoItem}>
+//             <Ionicons name="business" size={16} color="#6b7280" />
+//             <Text style={styles.infoText}>Technology</Text>
+//           </View>
+//           <View style={styles.infoItem}>
+//             <Ionicons name="location" size={16} color="#6b7280" />
+//             <Text style={styles.infoText}>Karachi, Pakistan</Text>
+//           </View>
+//         </View>
+//       </View>
+
+//       <DrawerItemList {...props} />
+
+//       <TouchableOpacity style={styles.logoutButton} onPress={() => props.navigation.navigate("IndustryLogin")}>
+//         <Ionicons name="log-out-outline" size={20} color="#ef4444" />
+//         <Text style={styles.logoutText}>Logout</Text>
+//       </TouchableOpacity>
+//     </DrawerContentScrollView>
+//   );
+// }
+
+// const Drawer = createDrawerNavigator<DrawerParamList>();
+
+// // --- Main App Component ---
+// export default function IndustryDashboard() {
+//   return (
+//     <Drawer.Navigator
+//       drawerContent={(props) => <CustomDrawerContent {...props} />}
+//       screenOptions={{
+//         headerShown: false,
+//         drawerActiveTintColor: "#193648",
+//         drawerInactiveTintColor: "#333",
+//         drawerLabelStyle: { marginLeft: -10, fontSize: 16 },
+//       }}
+//     >
+//       <Drawer.Screen
+//         name="Home"
+//         component={HomeScreen}
+//         options={{
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="home-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="PostInternship"
+//         component={PostInternship}
+//         options={{
+//           drawerLabel: "Internship Management",
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="briefcase-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="ManageProjects"
+//         component={ManageProjects}
+//         options={{
+//           drawerLabel: "Project Management",
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="folder-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="MoUs"
+//         component={MoUScreen}
+//         options={{
+//           drawerLabel: "View MoUs",
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="document-text-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="MessagesMain"
+//         component={MessagesScreen}
+//         options={{
+//           drawerLabel: "Chat (Messages)",
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="chatbubble-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="AIChatbot"
+//         component={AIChatbotScreen}
+//         options={{
+//           drawerLabel: "AI Assistant",
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="sparkles-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="Profile"
+//         component={ProfileScreen}
+//         options={{
+//           drawerLabel: "My Profile",
+//           drawerIcon: ({ color }) => (
+//             <Ionicons name="person-outline" size={22} color={color} />
+//           ),
+//         }}
+//       />
+
+//       {/* Hidden Screens */}
+//       <Drawer.Screen
+//         name="PostNewInternship"
+//         component={PostNewInternshipScreen}
+//         options={{
+//           drawerLabel: "Post New Internship",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="DraftInternships"
+//         component={DraftInternshipsScreen}
+//         options={{
+//           drawerLabel: "Draft Internships",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="ViewPostedInternships"
+//         component={ViewPostedInternshipsScreen}
+//         options={{
+//           drawerLabel: "Posted Internships",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="PostNewProject"
+//         component={PostNewProjectScreen}
+//         options={{
+//           drawerLabel: "Post New Project",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="DraftProjects"
+//         component={DraftProjectsScreen}
+//         options={{
+//           drawerLabel: "Draft Projects",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="ViewPostedProjects"
+//         component={ViewPostedProjectsScreen}
+//         options={{
+//           drawerLabel: "Posted Projects",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="ProjectApplications"
+//         component={ProjectApplicationsScreen}
+//         options={{
+//           drawerLabel: "Project Applications",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="ChatScreen"
+//         component={ChatScreen}
+//         options={{
+//           drawerLabel: "Chat",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//       <Drawer.Screen
+//         name="NewMessage"
+//         component={NewMessageScreen}
+//         options={{
+//           drawerLabel: "New Message",
+//           drawerItemStyle: { display: 'none' }
+//         }}
+//       />
+//     </Drawer.Navigator>
+//   );
+// }
+
+// const styles = StyleSheet.create({
+//   screenContainer: {
+//     flex: 1,
+//     backgroundColor: "#f8f9fa",
+//   },
+//   header: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     justifyContent: "space-between",
+//     paddingHorizontal: 16,
+//     paddingTop: 50,
+//     paddingBottom: 16,
+//     backgroundColor: "#fff",
+//     borderBottomWidth: 1,
+//     borderBottomColor: "#e0e0e0",
+//   },
+//   headerTitle: {
+//     fontSize: 20,
+//     fontWeight: "600",
+//     color: "#193648",
+//   },
+//   scrollContainer: {
+//     flex: 1,
+//   },
+//   heroSection: {
+//     backgroundColor: "#fff",
+//     padding: 24,
+//     alignItems: "center",
+//     borderBottomWidth: 1,
+//     borderBottomColor: "#e5e7eb",
+//   },
+//   heroIcon: {
+//     width: 80,
+//     height: 80,
+//     borderRadius: 40,
+//     backgroundColor: "#e8f0f5",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     marginBottom: 16,
+//   },
+//   heroTitle: {
+//     fontSize: 28,
+//     fontWeight: "700",
+//     color: "#193648",
+//     marginBottom: 8,
+//     textAlign: "center",
+//   },
+//   heroSubtitle: {
+//     fontSize: 16,
+//     color: "#6b7280",
+//     textAlign: "center",
+//     lineHeight: 22,
+//   },
+//   featuresContainer: {
+//     padding: 16,
+//   },
+//   featureCard: {
+//     backgroundColor: "#fff",
+//     flexDirection: "row",
+//     alignItems: "center",
+//     padding: 20,
+//     borderRadius: 12,
+//     marginBottom: 12,
+//     borderLeftWidth: 4,
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   featureIcon: {
+//     width: 50,
+//     height: 50,
+//     borderRadius: 25,
+//     justifyContent: "center",
+//     alignItems: "center",
+//     marginRight: 16,
+//   },
+//   featureContent: {
+//     flex: 1,
+//   },
+//   featureTitle: {
+//     fontSize: 18,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginBottom: 4,
+//   },
+//   featureDescription: {
+//     fontSize: 14,
+//     color: "#6b7280",
+//     lineHeight: 18,
+//   },
+//   arrowContainer: {
+//     marginLeft: 8,
+//   },
+//   statsContainer: {
+//     backgroundColor: "#fff",
+//     margin: 16,
+//     padding: 20,
+//     borderRadius: 12,
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   statsTitle: {
+//     fontSize: 18,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginBottom: 16,
+//   },
+//   statsGrid: {
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//   },
+//   statItem: {
+//     alignItems: "center",
+//     flex: 1,
+//   },
+//   statNumber: {
+//     fontSize: 24,
+//     fontWeight: "700",
+//     color: "#193648",
+//     marginBottom: 4,
+//   },
+//   statLabel: {
+//     fontSize: 12,
+//     color: "#6b7280",
+//     textAlign: "center",
+//   },
+//   formContainer: {
+//     flex: 1,
+//     padding: 16,
+//   },
+//   formSectionTitle: {
+//     fontSize: 20,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginBottom: 20,
+//     textAlign: "center",
+//   },
+//   label: {
+//     fontSize: 16,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginTop: 12,
+//     marginBottom: 4,
+//   },
+//   input: {
+//     borderWidth: 1,
+//     borderColor: "#d1d5db",
+//     padding: 12,
+//     borderRadius: 8,
+//     fontSize: 16,
+//     backgroundColor: "#fff",
+//   },
+//   textArea: {
+//     height: 120,
+//     textAlignVertical: "top",
+//   },
+//   buttonContainer: {
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     marginTop: 20,
+//     gap: 10,
+//   },
+//   submitButton: {
+//     backgroundColor: "#193648",
+//     padding: 16,
+//     borderRadius: 8,
+//     alignItems: "center",
+//     flex: 1,
+//   },
+//   submitButtonText: {
+//     color: "#fff",
+//     fontSize: 16,
+//     fontWeight: "600",
+//   },
+//   listContainer: {
+//     flex: 1,
+//     padding: 16,
+//   },
+//   listHeader: {
+//     alignItems: "center",
+//     marginBottom: 20,
+//     padding: 20,
+//     backgroundColor: "#fff",
+//     borderRadius: 12,
+//   },
+//   sectionTitle: {
+//     fontSize: 22,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginTop: 10,
+//   },
+//   sectionSubtitle: {
+//     fontSize: 14,
+//     color: "#6b7280",
+//     textAlign: "center",
+//     marginTop: 5,
+//   },
+//   listItem: {
+//     backgroundColor: "#fff",
+//     padding: 16,
+//     borderRadius: 12,
+//     marginBottom: 12,
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     alignItems: "center",
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   closedItem: {
+//     opacity: 0.7,
+//     backgroundColor: "#f9fafb",
+//   },
+//   listItemContent: {
+//     flex: 1,
+//   },
+//   internshipHeader: {
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     alignItems: "flex-start",
+//     marginBottom: 4,
+//   },
+//   listItemTitle: {
+//     fontSize: 16,
+//     fontWeight: "600",
+//     color: "#193648",
+//     flex: 1,
+//   },
+//   listItemCompany: {
+//     fontSize: 14,
+//     color: "#6b7280",
+//     marginBottom: 2,
+//   },
+//   listItemDate: {
+//     fontSize: 12,
+//     color: "#9ca3af",
+//     marginBottom: 4,
+//   },
+//   applicationCount: {
+//     fontSize: 12,
+//     color: "#193648",
+//     fontWeight: "600",
+//   },
+//   statusBadge: {
+//     paddingHorizontal: 8,
+//     paddingVertical: 4,
+//     borderRadius: 12,
+//     marginLeft: 8,
+//   },
+//   activeBadge: {
+//     backgroundColor: "#e8f0f5",
+//   },
+//   closedBadge: {
+//     backgroundColor: "#f3f4f6",
+//   },
+//   statusText: {
+//     fontSize: 10,
+//     fontWeight: "600",
+//     color: "#193648",
+//   },
+//   listItemActions: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     gap: 8,
+//   },
+//   editButton: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     padding: 6,
+//     backgroundColor: "#e8f0f5",
+//     borderRadius: 6,
+//     gap: 4,
+//   },
+//   editButtonText: {
+//     fontSize: 12,
+//     color: "#193648",
+//     fontWeight: "500",
+//   },
+//   viewButton: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     padding: 6,
+//     backgroundColor: "#e8f0f5",
+//     borderRadius: 6,
+//     gap: 4,
+//   },
+//   viewButtonText: {
+//     fontSize: 12,
+//     color: "#193648",
+//     fontWeight: "500",
+//   },
+//   deleteButton: {
+//     padding: 6,
+//     backgroundColor: "#fef2f2",
+//     borderRadius: 6,
+//   },
+//   addDraftButton: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     justifyContent: "center",
+//     padding: 16,
+//     backgroundColor: "#fff",
+//     borderRadius: 12,
+//     marginTop: 10,
+//     gap: 8,
+//     borderWidth: 2,
+//     borderColor: "#193648",
+//     borderStyle: "dashed",
+//   },
+//   addDraftButtonText: {
+//     fontSize: 16,
+//     color: "#193648",
+//     fontWeight: "600",
+//   },
+//   statsCard: {
+//     backgroundColor: "#fff",
+//     padding: 20,
+//     borderRadius: 12,
+//     marginTop: 20,
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   drawerHeader: {
+//     padding: 20,
+//     borderBottomWidth: 1,
+//     borderBottomColor: "#e0e0e0",
+//     alignItems: "center",
+//   },
+//   profileImageContainer: {
+//     position: 'relative',
+//     marginBottom: 12,
+//   },
+//   profileImage: {
+//     width: 100,
+//     height: 100,
+//     borderRadius: 50,
+//   },
+//   cameraIcon: {
+//     position: 'absolute',
+//     bottom: 0,
+//     right: 0,
+//     backgroundColor: '#193648',
+//     width: 32,
+//     height: 32,
+//     borderRadius: 16,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     borderWidth: 2,
+//     borderColor: '#fff',
+//   },
+//   companyName: {
+//     fontSize: 20,
+//     fontWeight: "700",
+//     color: "#193648",
+//     marginBottom: 8,
+//     textAlign: 'center',
+//   },
+//   statusContainer: {
+//     marginBottom: 12,
+//   },
+//   statusButton: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     paddingHorizontal: 12,
+//     paddingVertical: 6,
+//     borderRadius: 20,
+//     gap: 6,
+//   },
+//   activeStatus: {
+//     backgroundColor: '#e8f0f5',
+//   },
+//   inactiveStatus: {
+//     backgroundColor: '#f3f4f6',
+//   },
+//   statusDot: {
+//     width: 8,
+//     height: 8,
+//     borderRadius: 4,
+//   },
+//   activeDot: {
+//     backgroundColor: '#193648',
+//   },
+//   inactiveDot: {
+//     backgroundColor: '#6b7280',
+//   },
+//   activeStatusText: {
+//     fontSize: 12,
+//     fontWeight: "600",
+//     color: '#193648',
+//   },
+//   inactiveStatusText: {
+//     fontSize: 12,
+//     fontWeight: "600",
+//     color: '#6b7280',
+//   },
+//   companyInfo: {
+//     flexDirection: 'row',
+//     justifyContent: 'center',
+//     gap: 16,
+//     marginTop: 8,
+//   },
+//   infoItem: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     gap: 4,
+//   },
+//   infoText: {
+//     fontSize: 12,
+//     color: "#6b7280",
+//   },
+//   logoutButton: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     padding: 16,
+//     margin: 16,
+//     marginTop: 20,
+//     backgroundColor: '#fef2f2',
+//     borderRadius: 8,
+//     gap: 12,
+//   },
+//   logoutText: {
+//     fontSize: 16,
+//     fontWeight: "600",
+//     color: '#ef4444',
+//   },
+//   cardContainer: {
+//     flex: 1,
+//     padding: 16,
+//     justifyContent: "center",
+//   },
+//   card: {
+//     backgroundColor: "#fff",
+//     padding: 24,
+//     borderRadius: 12,
+//     marginBottom: 20,
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 2 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 4,
+//     elevation: 3,
+//     alignItems: "center",
+//   },
+//   iconCircle: {
+//     width: 60,
+//     height: 60,
+//     borderRadius: 30,
+//     backgroundColor: "#193648",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     marginBottom: 12,
+//   },
+//   cardTitle: {
+//     fontSize: 18,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginBottom: 8,
+//   },
+//   cardDesc: {
+//     fontSize: 14,
+//     color: "#6b7280",
+//     textAlign: "center",
+//   },
+//   content: {
+//     flex: 1,
+//     justifyContent: "center",
+//     alignItems: "center",
+//     padding: 16,
+//   },
+//   text: {
+//     fontSize: 16,
+//     color: "#6b7280",
+//     textAlign: "center",
+//     marginTop: 8,
+//   },
+//   profileScrollContainer: {
+//     flex: 1,
+//     padding: 16,
+//   },
+//   profileSection: {
+//     backgroundColor: '#fff',
+//     padding: 20,
+//     borderRadius: 12,
+//     marginBottom: 16,
+//     shadowColor: '#000',
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   sectionTitle: {
+//     fontSize: 18,
+//     fontWeight: '600',
+//     color: '#193648',
+//     marginBottom: 16,
+//   },
+//   logoContainer: {
+//     alignItems: 'center',
+//     marginBottom: 20,
+//   },
+//   uploadText: {
+//     fontSize: 12,
+//     color: '#6b7280',
+//     marginTop: 8,
+//   },
+//   formRow: {
+//     flexDirection: 'row',
+//     gap: 12,
+//     marginBottom: 12,
+//   },
+//   formGroup: {
+//     flex: 1,
+//   },
+//   inputError: {
+//     borderColor: '#ef4444',
+//   },
+//   errorText: {
+//     color: '#ef4444',
+//     fontSize: 12,
+//     marginTop: 4,
+//   },
+//   pickerContainer: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     justifyContent: 'space-between',
+//     borderWidth: 1,
+//     borderColor: '#d1d5db',
+//     padding: 12,
+//     borderRadius: 8,
+//     backgroundColor: '#fff',
+//   },
+//   pickerText: {
+//     fontSize: 16,
+//     color: '#193648',
+//   },
+//   charCount: {
+//     fontSize: 12,
+//     color: '#6b7280',
+//     textAlign: 'right',
+//     marginTop: 4,
+//   },
+//   tagsContainer: {
+//     flexDirection: 'row',
+//     flexWrap: 'wrap',
+//     gap: 8,
+//     marginBottom: 12,
+//   },
+//   tag: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     backgroundColor: '#e8f0f5',
+//     paddingHorizontal: 12,
+//     paddingVertical: 6,
+//     borderRadius: 16,
+//     gap: 6,
+//   },
+//   tagText: {
+//     fontSize: 14,
+//     color: '#193648',
+//   },
+//   tagInputContainer: {
+//     flexDirection: 'row',
+//     gap: 8,
+//   },
+//   tagInput: {
+//     flex: 1,
+//     borderWidth: 1,
+//     borderColor: '#d1d5db',
+//     padding: 12,
+//     borderRadius: 8,
+//     fontSize: 16,
+//     backgroundColor: '#fff',
+//   },
+//   addTagButton: {
+//     backgroundColor: '#193648',
+//     paddingHorizontal: 16,
+//     paddingVertical: 12,
+//     borderRadius: 8,
+//     justifyContent: 'center',
+//   },
+//   addTagText: {
+//     color: '#fff',
+//     fontSize: 14,
+//     fontWeight: '600',
+//   },
+//   checkboxContainer: {
+//     gap: 12,
+//   },
+//   checkboxItem: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     gap: 12,
+//   },
+//   checkbox: {
+//     width: 20,
+//     height: 20,
+//     borderRadius: 4,
+//     borderWidth: 2,
+//     borderColor: '#d1d5db',
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//   },
+//   checkboxChecked: {
+//     backgroundColor: '#193648',
+//     borderColor: '#193648',
+//   },
+//   checkboxLabel: {
+//     fontSize: 16,
+//     color: '#193648',
+//   },
+//   saveButton: {
+//     fontSize: 16,
+//     fontWeight: '600',
+//     color: '#193648',
+//   },
+//   saveButtonDisabled: {
+//     opacity: 0.5,
+//   },
+//   saveAllButton: {
+//     backgroundColor: '#193648',
+//     padding: 16,
+//     borderRadius: 8,
+//     alignItems: 'center',
+//     marginBottom: 12,
+//   },
+//   saveAllButtonDisabled: {
+//     opacity: 0.5,
+//   },
+//   saveAllButtonText: {
+//     color: '#fff',
+//     fontSize: 16,
+//     fontWeight: '600',
+//   },
+//   cancelButton: {
+//     backgroundColor: '#f3f4f6',
+//     padding: 16,
+//     borderRadius: 8,
+//     alignItems: 'center',
+//     marginBottom: 12,
+//   },
+//   cancelButtonText: {
+//     color: '#374151',
+//     fontSize: 16,
+//     fontWeight: '600',
+//   },
+//   deleteButton: {
+//     padding: 16,
+//     borderRadius: 8,
+//     alignItems: 'center',
+//     borderWidth: 1,
+//     borderColor: '#ef4444',
+//   },
+//   deleteButtonText: {
+//     color: '#ef4444',
+//     fontSize: 16,
+//     fontWeight: '600',
+//   },
+//   bottomSpace: {
+//     height: 20,
+//   },
+//   // Messages Styles
+//   searchContainer: {
+//     padding: 16,
+//     backgroundColor: "#fff",
+//     borderBottomWidth: 1,
+//     borderBottomColor: "#e5e7eb",
+//   },
+//   searchInputContainer: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     backgroundColor: "#f3f4f6",
+//     borderRadius: 12,
+//     paddingHorizontal: 12,
+//     paddingVertical: 8,
+//   },
+//   searchIcon: {
+//     marginRight: 8,
+//   },
+//   searchInput: {
+//     flex: 1,
+//     fontSize: 16,
+//     color: "#193648",
+//   },
+//   tabContainer: {
+//     flexDirection: "row",
+//     backgroundColor: "#fff",
+//     paddingHorizontal: 16,
+//     borderBottomWidth: 1,
+//     borderBottomColor: "#e5e7eb",
+//   },
+//   tab: {
+//     flex: 1,
+//     paddingVertical: 12,
+//     alignItems: "center",
+//     borderBottomWidth: 2,
+//     borderBottomColor: "transparent",
+//   },
+//   activeTab: {
+//     borderBottomColor: "#193648",
+//   },
+//   tabText: {
+//     fontSize: 14,
+//     fontWeight: "500",
+//     color: "#6b7280",
+//   },
+//   activeTabText: {
+//     color: "#193648",
+//     fontWeight: "600",
+//   },
+//   conversationItem: {
+//     flexDirection: "row",
+//     backgroundColor: "#fff",
+//     padding: 16,
+//     borderRadius: 12,
+//     marginBottom: 8,
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   avatarContainer: {
+//     position: "relative",
+//     marginRight: 12,
+//   },
+//   avatar: {
+//     width: 50,
+//     height: 50,
+//     borderRadius: 25,
+//   },
+//   onlineIndicator: {
+//     position: "absolute",
+//     bottom: 2,
+//     right: 2,
+//     width: 12,
+//     height: 12,
+//     borderRadius: 6,
+//     backgroundColor: "#10b981",
+//     borderWidth: 2,
+//     borderColor: "#fff",
+//   },
+//   conversationContent: {
+//     flex: 1,
+//     justifyContent: "center",
+//   },
+//   conversationHeader: {
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     alignItems: "flex-start",
+//     marginBottom: 4,
+//   },
+//   conversationName: {
+//     fontSize: 16,
+//     fontWeight: "600",
+//     color: "#193648",
+//     flex: 1,
+//   },
+//   timestamp: {
+//     fontSize: 12,
+//     color: "#6b7280",
+//   },
+//   conversationFooter: {
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     alignItems: "center",
+//   },
+//   messageInfo: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     flex: 1,
+//   },
+//   typeIcon: {
+//     marginRight: 6,
+//   },
+//   lastMessage: {
+//     fontSize: 14,
+//     color: "#6b7280",
+//     flex: 1,
+//   },
+//   unreadBadge: {
+//     backgroundColor: "#193648",
+//     borderRadius: 10,
+//     minWidth: 20,
+//     height: 20,
+//     justifyContent: "center",
+//     alignItems: "center",
+//     marginLeft: 8,
+//   },
+//   unreadText: {
+//     color: "#fff",
+//     fontSize: 10,
+//     fontWeight: "600",
+//   },
+//   emptyContainer: {
+//     alignItems: "center",
+//     justifyContent: "center",
+//     paddingVertical: 60,
+//   },
+//   emptyTitle: {
+//     fontSize: 18,
+//     fontWeight: "600",
+//     color: "#6b7280",
+//     marginTop: 16,
+//     marginBottom: 8,
+//   },
+//   emptySubtitle: {
+//     fontSize: 14,
+//     color: "#9ca3af",
+//     textAlign: "center",
+//     lineHeight: 20,
+//   },
+//   newMessageButton: {
+//     position: "absolute",
+//     bottom: 24,
+//     right: 24,
+//     width: 56,
+//     height: 56,
+//     borderRadius: 28,
+//     backgroundColor: "#193648",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 2 },
+//     shadowOpacity: 0.25,
+//     shadowRadius: 4,
+//     elevation: 5,
+//   },
+//   chatHeader: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     justifyContent: "space-between",
+//     paddingHorizontal: 16,
+//     paddingTop: 50,
+//     paddingBottom: 16,
+//     backgroundColor: "#fff",
+//     borderBottomWidth: 1,
+//     borderBottomColor: "#e0e0e0",
+//   },
+//   chatHeaderInfo: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     flex: 1,
+//     marginLeft: 12,
+//   },
+//   chatAvatar: {
+//     width: 40,
+//     height: 40,
+//     borderRadius: 20,
+//     marginRight: 12,
+//   },
+//   chatHeaderText: {
+//     flex: 1,
+//   },
+//   chatName: {
+//     fontSize: 16,
+//     fontWeight: "600",
+//     color: "#193648",
+//   },
+//   chatStatus: {
+//     fontSize: 12,
+//     color: "#10b981",
+//   },
+//   headerActions: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//   },
+//   headerAction: {
+//     padding: 8,
+//     marginLeft: 8,
+//   },
+//   messagesContainer: {
+//     padding: 16,
+//     paddingBottom: 8,
+//   },
+//   messageBubble: {
+//     maxWidth: "80%",
+//     padding: 12,
+//     borderRadius: 16,
+//     marginBottom: 8,
+//   },
+//   myMessage: {
+//     alignSelf: "flex-end",
+//     backgroundColor: "#193648",
+//     borderBottomRightRadius: 4,
+//   },
+//   theirMessage: {
+//     alignSelf: "flex-start",
+//     backgroundColor: "#e8f0f5",
+//     borderBottomLeftRadius: 4,
+//   },
+//   messageText: {
+//     fontSize: 16,
+//     lineHeight: 20,
+//   },
+//   myMessageText: {
+//     color: "#fff",
+//   },
+//   theirMessageText: {
+//     color: "#193648",
+//   },
+//   messageTime: {
+//     fontSize: 10,
+//     marginTop: 4,
+//     opacity: 0.7,
+//   },
+//   inputContainer: {
+//     flexDirection: "row",
+//     alignItems: "flex-end",
+//     padding: 16,
+//     backgroundColor: "#fff",
+//     borderTopWidth: 1,
+//     borderTopColor: "#e5e7eb",
+//   },
+//   attachmentButton: {
+//     padding: 8,
+//     marginRight: 8,
+//   },
+//   messageInput: {
+//     flex: 1,
+//     backgroundColor: "#f3f4f6",
+//     borderRadius: 20,
+//     paddingHorizontal: 16,
+//     paddingVertical: 8,
+//     maxHeight: 100,
+//     fontSize: 16,
+//     color: "#193648",
+//   },
+//   sendButton: {
+//     width: 40,
+//     height: 40,
+//     borderRadius: 20,
+//     backgroundColor: "#193648",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     marginLeft: 8,
+//   },
+//   sendButtonDisabled: {
+//     backgroundColor: "#f3f4f6",
+//   },
+//   userItem: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     backgroundColor: "#fff",
+//     padding: 16,
+//     borderRadius: 12,
+//     marginBottom: 8,
+//     shadowColor: "#000",
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.1,
+//     shadowRadius: 3,
+//     elevation: 2,
+//   },
+//   userContent: {
+//     flex: 1,
+//     marginLeft: 12,
+//   },
+//   userName: {
+//     fontSize: 16,
+//     fontWeight: "600",
+//     color: "#193648",
+//     marginBottom: 2,
+//   },
+//   userStatus: {
+//     fontSize: 14,
+//     color: "#6b7280",
+//   },
+//   userType: {
+//     alignItems: "center",
+//   },
+//   userTypeText: {
+//     fontSize: 10,
+//     color: "#6b7280",
+//     marginTop: 2,
+//   },
+//   // AI Chatbot Styles
+//   aiHeaderInfo: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     flex: 1,
+//     marginLeft: 16,
+//   },
+//   aiAvatar: {
+//     width: 40,
+//     height: 40,
+//     borderRadius: 20,
+//     backgroundColor: '#e8f0f5',
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     marginRight: 12,
+//   },
+//   aiStatus: {
+//     fontSize: 12,
+//     color: '#10b981',
+//   },
+//   quickActionsContainer: {
+//     backgroundColor: '#fff',
+//     borderBottomWidth: 1,
+//     borderBottomColor: '#e5e7eb',
+//   },
+//   quickActionsContent: {
+//     paddingHorizontal: 16,
+//     paddingVertical: 12,
+//     gap: 12,
+//   },
+//   quickAction: {
+//     alignItems: 'center',
+//     paddingHorizontal: 16,
+//     paddingVertical: 8,
+//     backgroundColor: '#f8f9fa',
+//     borderRadius: 20,
+//     borderWidth: 1,
+//     borderColor: '#e5e7eb',
+//     minWidth: 100,
+//   },
+//   quickActionIcon: {
+//     width: 36,
+//     height: 36,
+//     borderRadius: 18,
+//     backgroundColor: '#e8f0f5',
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     marginBottom: 4,
+//   },
+//   quickActionText: {
+//     fontSize: 12,
+//     fontWeight: '500',
+//     color: '#193648',
+//     textAlign: 'center',
+//   },
+//   aiMessagesContainer: {
+//     padding: 16,
+//     paddingBottom: 8,
+//   },
+//   aiMessageBubble: {
+//     flexDirection: 'row',
+//     alignItems: 'flex-end',
+//     marginBottom: 12,
+//     maxWidth: '100%',
+//   },
+//   aiMyMessage: {
+//     justifyContent: 'flex-end',
+//   },
+//   aiTheirMessage: {
+//     justifyContent: 'flex-start',
+//   },
+//   aiMessageAvatar: {
+//     width: 24,
+//     height: 24,
+//     borderRadius: 12,
+//     backgroundColor: '#e8f0f5',
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     marginHorizontal: 4,
+//   },
+//   aiMessageContent: {
+//     maxWidth: '80%',
+//     padding: 12,
+//     borderRadius: 16,
+//   },
+//   aiMyMessageText: {
+//     color: '#fff',
+//   },
+//   aiTheirMessageText: {
+//     color: '#193648',
+//   },
+//   aiMessageTime: {
+//     fontSize: 10,
+//     marginTop: 4,
+//     opacity: 0.7,
+//   },
+//   typingIndicator: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//   },
+//   typingDot: {
+//     width: 6,
+//     height: 6,
+//     borderRadius: 3,
+//     backgroundColor: '#193648',
+//     marginHorizontal: 2,
+//     opacity: 0.6,
+//   },
+//   aiInputContainer: {
+//     flexDirection: 'row',
+//     alignItems: 'flex-end',
+//     padding: 16,
+//     backgroundColor: '#fff',
+//     borderTopWidth: 1,
+//     borderTopColor: '#e5e7eb',
+//   },
+//   aiAttachmentButton: {
+//     padding: 8,
+//     marginRight: 8,
+//   },
+//   aiMessageInput: {
+//     flex: 1,
+//     backgroundColor: '#f3f4f6',
+//     borderRadius: 20,
+//     paddingHorizontal: 16,
+//     paddingVertical: 8,
+//     maxHeight: 100,
+//     fontSize: 16,
+//     color: '#193648',
+//   },
+//   aiSendButton: {
+//     width: 40,
+//     height: 40,
+//     borderRadius: 20,
+//     backgroundColor: '#193648',
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     marginLeft: 8,
+//   },
+//   aiSendButtonDisabled: {
+//     backgroundColor: '#f3f4f6',
+//   },
+// });
+
+
+
+
+
+
+
+
+
+
+// import { Ionicons } from "@expo/vector-icons";
+// import {
+//   createDrawerNavigator,
+//   DrawerContentScrollView,
+//   DrawerItemList
+// } from "@react-navigation/drawer";
+// import { useNavigation } from "@react-navigation/native";
+// import React, { createContext, useContext, useState } from "react";
+// import {
+//   ActivityIndicator,
+//   Alert,
+//   Dimensions,
+//   FlatList,
+//   Image,
+//   KeyboardAvoidingView,
+//   Platform,
+//   ScrollView,
+//   StatusBar,
+//   StyleSheet,
+//   Text,
+//   TextInput,
+//   TouchableOpacity,
+//   View
+// } from "react-native";
+
+// const { width } = Dimensions.get('window');
+
+// // --- THEME & CONSTANTS ---
+// const COLORS = {
+//   primary: "#193648",
+//   secondary: "#2C5364",
+//   accent: "#e8f0f5",
+//   background: "#F5F7FA",
+//   white: "#FFFFFF",
+//   text: "#1F2937",
+//   textLight: "#6B7280",
+//   success: "#10B981",
+//   warning: "#F59E0B",
+//   danger: "#EF4444",
+//   border: "#E5E7EB"
+// };
+
+// // --- DATA CONTEXT (The Logic Engine) ---
+// // This allows data to be shared across all screens
+// const DashboardContext = createContext<any>(null);
+
+// const DashboardProvider = ({ children }: any) => {
+//   // Mock Data State
+//   const [internships, setInternships] = useState([
+//     { id: 1, title: "Frontend Developer Intern", company: "Tech Solutions", date: "2024-01-20", applications: 45, status: "Active" },
+//     { id: 2, title: "Mobile App Developer", company: "Tech Solutions", date: "2024-01-18", applications: 32, status: "Active" },
+//   ]);
+
+//   const [projects, setProjects] = useState([
+//     { id: 1, title: "AI Healthcare Diagnostics", type: "Research", date: "2024-01-22", applications: 23, status: "Active" },
+//   ]);
+
+//   const [mous, setMous] = useState([
+//     { id: 1, university: "NUST", type: "Research Collaboration", status: "Active", date: "2023-11-15" },
+//     { id: 2, university: "FAST NUCES", type: "Recruitment Drive", status: "Pending", date: "2024-02-01" },
+//   ]);
+
+//   const [userProfile, setUserProfile] = useState({
+//     name: "Tech Solutions Ltd",
+//     email: "hr@techsolutions.com",
+//     logo: "https://ui-avatars.com/api/?name=Tech+Solutions&background=193648&color=fff&size=256"
+//   });
+
+//   const addInternship = (data: any) => {
+//     const newInternship = {
+//       id: Date.now(),
+//       ...data,
+//       date: new Date().toISOString().split('T')[0],
+//       applications: 0,
+//       status: "Active"
+//     };
+//     setInternships([newInternship, ...internships]);
+//   };
+
+//   const addProject = (data: any) => {
+//     const newProject = {
+//       id: Date.now(),
+//       ...data,
+//       date: new Date().toISOString().split('T')[0],
+//       applications: 0,
+//       status: "Active"
+//     };
+//     setProjects([newProject, ...projects]);
+//   };
+
+//   return (
+//     <DashboardContext.Provider value={{
+//       internships, addInternship,
+//       projects, addProject,
+//       mous, setMous,
+//       userProfile, setUserProfile
+//     }}>
+//       {children}
+//     </DashboardContext.Provider>
+//   );
+// };
+
+// // --- REUSABLE COMPONENTS ---
+
+// // A professional header component
+// const Header = ({ title, back = false, actionIcon, onAction }: any) => {
+//   const navigation = useNavigation<any>();
+//   return (
+//     <View style={styles.header}>
+//       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+//         <TouchableOpacity
+//           onPress={() => back ? navigation.goBack() : navigation.openDrawer()}
+//           style={styles.headerBtn}
+//         >
+//           <Ionicons name={back ? "arrow-back" : "menu"} size={24} color={COLORS.primary} />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>{title}</Text>
+//       </View>
+//       {actionIcon && (
+//         <TouchableOpacity onPress={onAction} style={styles.headerBtn}>
+//           <Ionicons name={actionIcon} size={24} color={COLORS.primary} />
+//         </TouchableOpacity>
+//       )}
+//     </View>
+//   );
+// };
+
+// // --- SCREENS ---
+
+// function HomeScreen() {
+//   const navigation = useNavigation<any>();
+//   const { internships, projects, mous, userProfile } = useContext(DashboardContext);
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
+//       <View style={styles.header}>
+//         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+//           <TouchableOpacity onPress={() => navigation.openDrawer()}>
+//             <Image source={{ uri: userProfile.logo }} style={styles.headerAvatar} />
+//           </TouchableOpacity>
+//           <View style={{ marginLeft: 12 }}>
+//             <Text style={styles.greetingText}>Welcome back,</Text>
+//             <Text style={styles.headerTitle}>{userProfile.name}</Text>
+//           </View>
+//         </View>
+//         <TouchableOpacity onPress={() => navigation.navigate("AIChatbot")} style={styles.aiFab}>
+//           <Ionicons name="sparkles" size={20} color={COLORS.white} />
+//         </TouchableOpacity>
+//       </View>
+
+//       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+
+//         {/* Stats Row */}
+//         <View style={styles.statsRow}>
+//           <View style={styles.statCardSmall}>
+//             <Text style={styles.statNumber}>{internships.length}</Text>
+//             <Text style={styles.statLabel}>Internships</Text>
+//           </View>
+//           <View style={styles.statCardSmall}>
+//             <Text style={styles.statNumber}>{projects.length}</Text>
+//             <Text style={styles.statLabel}>Projects</Text>
+//           </View>
+//           <View style={styles.statCardSmall}>
+//             <Text style={styles.statNumber}>{mous.length}</Text>
+//             <Text style={styles.statLabel}>MoUs</Text>
+//           </View>
+//         </View>
+
+//         <Text style={styles.sectionHeader}>Quick Actions</Text>
+
+//         <View style={styles.cardContainer}>
+//           <TouchableOpacity
+//             style={styles.card}
+//             activeOpacity={0.9}
+//             onPress={() => navigation.navigate("PostInternship")}
+//           >
+//             <View style={[styles.iconCircle, { backgroundColor: '#E3F2FD' }]}>
+//               <Ionicons name="briefcase" size={28} color="#1565C0" />
+//             </View>
+//             <View style={styles.cardTextContainer}>
+//               <Text style={styles.cardTitle}>Internships</Text>
+//               <Text style={styles.cardDesc}>Post new roles & manage applications.</Text>
+//             </View>
+//             <Ionicons name="chevron-forward" size={20} color={COLORS.textLight} />
+//           </TouchableOpacity>
+
+//           <TouchableOpacity
+//             style={styles.card}
+//             activeOpacity={0.9}
+//             onPress={() => navigation.navigate("ManageProjects")}
+//           >
+//             <View style={[styles.iconCircle, { backgroundColor: '#E8F5E9' }]}>
+//               <Ionicons name="flask" size={28} color="#2E7D32" />
+//             </View>
+//             <View style={styles.cardTextContainer}>
+//               <Text style={styles.cardTitle}>R&D Projects</Text>
+//               <Text style={styles.cardDesc}>Collaborate on research with universities.</Text>
+//             </View>
+//             <Ionicons name="chevron-forward" size={20} color={COLORS.textLight} />
+//           </TouchableOpacity>
+
+//           <TouchableOpacity
+//             style={styles.card}
+//             activeOpacity={0.9}
+//             onPress={() => navigation.navigate("MoUs")}
+//           >
+//             <View style={[styles.iconCircle, { backgroundColor: '#FFF3E0' }]}>
+//               <Ionicons name="document-text" size={28} color="#E65100" />
+//             </View>
+//             <View style={styles.cardTextContainer}>
+//               <Text style={styles.cardTitle}>Agreements (MoUs)</Text>
+//               <Text style={styles.cardDesc}>View active partnership statuses.</Text>
+//             </View>
+//             <Ionicons name="chevron-forward" size={20} color={COLORS.textLight} />
+//           </TouchableOpacity>
+//         </View>
+
+//         {/* Recent Activity Section */}
+//         <Text style={styles.sectionHeader}>Recent Notifications</Text>
+//         <View style={styles.notificationCard}>
+//           <View style={styles.notifItem}>
+//             <View style={styles.notifDot} />
+//             <Text style={styles.notifText}>New application received for <Text style={{ fontWeight: 'bold' }}>Frontend Intern</Text></Text>
+//             <Text style={styles.notifTime}>2h ago</Text>
+//           </View>
+//           <View style={[styles.notifItem, { borderBottomWidth: 0 }]}>
+//             <View style={[styles.notifDot, { backgroundColor: COLORS.warning }]} />
+//             <Text style={styles.notifText}>MoU with <Text style={{ fontWeight: 'bold' }}>NUST</Text> expires in 30 days</Text>
+//             <Text style={styles.notifTime}>1d ago</Text>
+//           </View>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// function MoUScreen() {
+//   const { mous } = useContext(DashboardContext);
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Collaborations (MoUs)" back={true} />
+//       <FlatList
+//         data={mous}
+//         keyExtractor={item => item.id.toString()}
+//         contentContainerStyle={{ padding: 16 }}
+//         renderItem={({ item }) => (
+//           <View style={styles.listItem}>
+//             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
+//               <Text style={styles.listItemTitle}>{item.university}</Text>
+//               <View style={[styles.statusBadge, { backgroundColor: item.status === 'Active' ? '#DEF7EC' : '#FEECDC' }]}>
+//                 <Text style={[styles.statusText, { color: item.status === 'Active' ? COLORS.success : COLORS.warning }]}>{item.status}</Text>
+//               </View>
+//             </View>
+//             <Text style={styles.listItemCompany}>{item.type}</Text>
+//             <Text style={styles.listItemDate}>Signed: {item.date}</Text>
+//             <TouchableOpacity style={styles.actionLink}>
+//               <Text style={{ color: COLORS.primary, fontSize: 14, fontWeight: '600' }}>View Document</Text>
+//               <Ionicons name="open-outline" size={16} color={COLORS.primary} />
+//             </TouchableOpacity>
+//           </View>
+//         )}
+//       />
+//     </View>
+//   );
+// }
+
+// // --- INTERNSHIP MANAGEMENT ---
+// function PostInternship() {
+//   const navigation = useNavigation();
+//   const { internships } = useContext(DashboardContext);
+
+//   const stats = {
+//     active: internships.filter((i: any) => i.status === 'Active').length,
+//     total: internships.length
+//   };
+
+//   const menuItems = [
+//     { title: "Post New Internship", desc: "Create a new opportunity", icon: "add-circle", screen: "PostNewInternship", color: COLORS.primary },
+//     { title: "Active Internships", desc: `Manage ${stats.active} active posts`, icon: "list", screen: "ViewPostedInternships", color: COLORS.secondary },
+//     { title: "Drafts", desc: "2 saved drafts", icon: "document", screen: "DraftInternships", color: COLORS.textLight },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Internships" back={true} />
+//       <ScrollView contentContainerStyle={styles.scrollContent}>
+//         <View style={styles.heroSection}>
+//           <Text style={styles.heroTitle}>Manage Talent</Text>
+//           <Text style={styles.heroSubtitle}>Find the best students for your company.</Text>
+//         </View>
+
+//         <View style={styles.gridContainer}>
+//           {menuItems.map((item, index) => (
+//             <TouchableOpacity
+//               key={index}
+//               style={styles.menuCard}
+//               onPress={() => navigation.navigate(item.screen as any)}
+//             >
+//               <Ionicons name={item.icon as any} size={32} color={item.color} style={{ marginBottom: 12 }} />
+//               <Text style={styles.menuCardTitle}>{item.title}</Text>
+//               <Text style={styles.menuCardDesc}>{item.desc}</Text>
+//             </TouchableOpacity>
+//           ))}
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// function PostNewInternshipScreen() {
+//   const navigation = useNavigation();
+//   const { addInternship } = useContext(DashboardContext);
+//   const [loading, setLoading] = useState(false);
+//   const [formData, setFormData] = useState({ title: '', company: '', desc: '', stipend: '', location: '' });
+
+//   const handleSubmit = () => {
+//     if (!formData.title || !formData.company) {
+//       Alert.alert("Missing Fields", "Please fill in all required fields.");
+//       return;
+//     }
+//     setLoading(true);
+//     setTimeout(() => {
+//       addInternship(formData);
+//       setLoading(false);
+//       Alert.alert("Success", "Internship Posted Successfully!", [
+//         { text: "OK", onPress: () => navigation.navigate("ViewPostedInternships" as any) }
+//       ]);
+//     }, 1500);
+//   };
+
+//   return (
+//     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.screenContainer}>
+//       <Header title="New Internship" back={true} />
+//       <ScrollView contentContainerStyle={styles.formContainer}>
+//         <Text style={styles.formLabel}>Job Title *</Text>
+//         <TextInput
+//           style={styles.input}
+//           placeholder="e.g. React Native Intern"
+//           value={formData.title}
+//           onChangeText={t => setFormData({ ...formData, title: t })}
+//         />
+
+//         <Text style={styles.formLabel}>Company Name *</Text>
+//         <TextInput
+//           style={styles.input}
+//           placeholder="Your Company Name"
+//           value={formData.company}
+//           onChangeText={t => setFormData({ ...formData, company: t })}
+//         />
+
+//         <Text style={styles.formLabel}>Location</Text>
+//         <TextInput
+//           style={styles.input}
+//           placeholder="e.g. Remote / Karachi"
+//           value={formData.location}
+//           onChangeText={t => setFormData({ ...formData, location: t })}
+//         />
+
+//         <Text style={styles.formLabel}>Stipend (PKR)</Text>
+//         <TextInput
+//           style={styles.input}
+//           placeholder="e.g. 25000"
+//           keyboardType="numeric"
+//           value={formData.stipend}
+//           onChangeText={t => setFormData({ ...formData, stipend: t })}
+//         />
+
+//         <Text style={styles.formLabel}>Job Description</Text>
+//         <TextInput
+//           style={[styles.input, styles.textArea]}
+//           placeholder="Describe responsibilities..."
+//           multiline
+//           numberOfLines={5}
+//           value={formData.desc}
+//           onChangeText={t => setFormData({ ...formData, desc: t })}
+//         />
+
+//         <TouchableOpacity
+//           style={[styles.primaryButton, loading && { opacity: 0.7 }]}
+//           onPress={handleSubmit}
+//           disabled={loading}
+//         >
+//           {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Publish Internship</Text>}
+//         </TouchableOpacity>
+//       </ScrollView>
+//     </KeyboardAvoidingView>
+//   );
+// }
+
+// function ViewPostedInternshipsScreen() {
+//   const { internships } = useContext(DashboardContext);
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Active Postings" back={true} />
+//       <FlatList
+//         data={internships}
+//         contentContainerStyle={{ padding: 16 }}
+//         keyExtractor={(item: any) => item.id.toString()}
+//         ListEmptyComponent={<Text style={styles.emptyText}>No internships posted yet.</Text>}
+//         renderItem={({ item }) => (
+//           <View style={styles.listItem}>
+//             <View style={styles.rowBetween}>
+//               <Text style={styles.listItemTitle}>{item.title}</Text>
+//               <View style={styles.activeTag}>
+//                 <Text style={styles.activeTagText}>Active</Text>
+//               </View>
+//             </View>
+//             <Text style={styles.listItemCompany}>{item.company}</Text>
+
+//             <View style={styles.listStatsRow}>
+//               <View style={styles.listStat}>
+//                 <Ionicons name="people-outline" size={16} color={COLORS.textLight} />
+//                 <Text style={styles.listStatText}>{item.applications} Applicants</Text>
+//               </View>
+//               <View style={styles.listStat}>
+//                 <Ionicons name="calendar-outline" size={16} color={COLORS.textLight} />
+//                 <Text style={styles.listStatText}>{item.date}</Text>
+//               </View>
+//             </View>
+
+//             <View style={styles.divider} />
+
+//             <View style={styles.rowBetween}>
+//               <TouchableOpacity style={styles.textBtn}>
+//                 <Text style={styles.textBtnText}>Edit</Text>
+//               </TouchableOpacity>
+//               <TouchableOpacity style={styles.outlineBtnSmall}>
+//                 <Text style={styles.outlineBtnText}>View Applications</Text>
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         )}
+//       />
+//     </View>
+//   );
+// }
+
+// // Placeholder for Drafts
+// function DraftInternshipsScreen() {
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Draft Internships" back={true} />
+//       <View style={styles.centerContent}>
+//         <Ionicons name="document-text-outline" size={64} color={COLORS.border} />
+//         <Text style={styles.emptyText}>No drafts saved.</Text>
+//       </View>
+//     </View>
+//   )
+// }
+
+// // --- PROJECT MANAGEMENT (Similar Logic) ---
+// function ManageProjects() {
+//   const navigation = useNavigation();
+//   const { projects } = useContext(DashboardContext);
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Projects" back={true} />
+//       <ScrollView contentContainerStyle={styles.scrollContent}>
+//         <View style={styles.heroSection}>
+//           <View style={[styles.heroIcon, { backgroundColor: '#E8F5E9' }]}>
+//             <Ionicons name="flask-outline" size={32} color="#2E7D32" />
+//           </View>
+//           <Text style={styles.heroTitle}>R&D Collaboration</Text>
+//           <Text style={styles.heroSubtitle}>Connect with universities for innovation.</Text>
+//         </View>
+
+//         <View style={styles.listContainer}>
+//           <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.navigate("PostNewProject")}>
+//             <Ionicons name="add" size={20} color="#fff" style={{ marginRight: 8 }} />
+//             <Text style={styles.primaryButtonText}>Post New Project</Text>
+//           </TouchableOpacity>
+
+//           <Text style={[styles.sectionHeader, { marginTop: 24 }]}>Your Projects</Text>
+
+//           {projects.map((item: any) => (
+//             <View key={item.id} style={styles.listItem}>
+//               <Text style={styles.listItemTitle}>{item.title}</Text>
+//               <Text style={styles.listItemCompany}>{item.type}</Text>
+//               <View style={styles.listStatsRow}>
+//                 <Text style={styles.listStatText}>{item.applications} Interest(s)</Text>
+//                 <Text style={styles.listStatText}>• {item.status}</Text>
+//               </View>
+//             </View>
+//           ))}
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// function PostNewProjectScreen() {
+//   const navigation = useNavigation();
+//   const { addProject } = useContext(DashboardContext);
+//   const [title, setTitle] = useState('');
+//   const [type, setType] = useState('');
+
+//   const handlePost = () => {
+//     if (!title) return Alert.alert("Error", "Title is required");
+//     addProject({ title, type: type || 'Research' });
+//     navigation.goBack();
+//   };
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="New Project" back={true} />
+//       <View style={styles.formContainer}>
+//         <Text style={styles.formLabel}>Project Title</Text>
+//         <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="AI Research..." />
+
+//         <Text style={styles.formLabel}>Type</Text>
+//         <TextInput style={styles.input} value={type} onChangeText={setType} placeholder="Research / Development" />
+
+//         <Text style={styles.formLabel}>Description</Text>
+//         <TextInput style={[styles.input, styles.textArea]} multiline numberOfLines={4} placeholder="Project details..." />
+
+//         <TouchableOpacity style={styles.primaryButton} onPress={handlePost}>
+//           <Text style={styles.primaryButtonText}>Submit Project</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   )
+// }
+
+// // Stubs for other project screens
+// const DraftProjectsScreen = () => <View style={styles.screenContainer}><Header title="Draft Projects" back={true} /></View>;
+// const ViewPostedProjectsScreen = () => <View style={styles.screenContainer}><Header title="View Projects" back={true} /></View>;
+// const ProjectApplicationsScreen = () => <View style={styles.screenContainer}><Header title="Applications" back={true} /></View>;
+
+// // --- CHAT & AI ---
+
+// function ChatScreen({ route }: any) {
+//   const navigation = useNavigation();
+//   const { conversation } = route.params;
+//   const [messages, setMessages] = useState<any[]>([
+//     { id: 1, text: "Hello! I am interested in the internship.", sender: 'them', time: '10:00 AM' },
+//     { id: 2, text: "Hi! Thanks for applying. Do you have React experience?", sender: 'me', time: '10:05 AM' },
+//   ]);
+//   const [inputText, setInputText] = useState("");
+
+//   const sendMessage = () => {
+//     if (!inputText.trim()) return;
+//     const newMsg = { id: Date.now(), text: inputText, sender: 'me', time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+//     setMessages([...messages, newMsg]);
+//     setInputText("");
+//   };
+
+//   return (
+//     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.screenContainer}>
+//       <View style={styles.chatHeader}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}><Ionicons name="arrow-back" size={24} color={COLORS.primary} /></TouchableOpacity>
+//         <Image source={{ uri: conversation.avatar }} style={styles.chatAvatar} />
+//         <View>
+//           <Text style={styles.chatName}>{conversation.name}</Text>
+//           <Text style={styles.chatStatus}>Online</Text>
+//         </View>
+//       </View>
+
+//       <FlatList
+//         data={[...messages].reverse()}
+//         inverted
+//         keyExtractor={item => item.id.toString()}
+//         contentContainerStyle={{ padding: 16 }}
+//         renderItem={({ item }) => (
+//           <View style={[styles.msgBubble, item.sender === 'me' ? styles.msgMe : styles.msgThem]}>
+//             <Text style={[styles.msgText, item.sender === 'me' ? { color: '#fff' } : { color: COLORS.text }]}>{item.text}</Text>
+//             <Text style={[styles.msgTime, item.sender === 'me' ? { color: '#e0e0e0' } : { color: COLORS.textLight }]}>{item.time}</Text>
+//           </View>
+//         )}
+//       />
+
+//       <View style={styles.chatInputBar}>
+//         <TextInput
+//           style={styles.chatInput}
+//           placeholder="Type a message..."
+//           value={inputText}
+//           onChangeText={setInputText}
+//         />
+//         <TouchableOpacity style={styles.sendBtn} onPress={sendMessage}>
+//           <Ionicons name="send" size={20} color="#fff" />
+//         </TouchableOpacity>
+//       </View>
+//     </KeyboardAvoidingView>
+//   );
+// }
+
+// function MessagesScreen() {
+//   const navigation = useNavigation<any>();
+//   const chats = [
+//     { id: 1, name: "Ali Ahmed", msg: "Thank you for the opportunity!", time: "10:30 AM", avatar: "https://randomuser.me/api/portraits/men/32.jpg" },
+//     { id: 2, name: "Riphah University", msg: "Meeting confirmed regarding MoU.", time: "Yesterday", avatar: "https://ui-avatars.com/api/?name=Riphah+University&background=0D8ABC&color=fff" },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Messages" back={true} />
+//       <FlatList
+//         data={chats}
+//         keyExtractor={item => item.id.toString()}
+//         renderItem={({ item }) => (
+//           <TouchableOpacity style={styles.chatItem} onPress={() => navigation.navigate("ChatScreen", { conversation: item })}>
+//             <Image source={{ uri: item.avatar }} style={styles.chatListAvatar} />
+//             <View style={{ flex: 1 }}>
+//               <View style={styles.rowBetween}>
+//                 <Text style={styles.chatListName}>{item.name}</Text>
+//                 <Text style={styles.chatListTime}>{item.time}</Text>
+//               </View>
+//               <Text style={styles.chatListMsg} numberOfLines={1}>{item.msg}</Text>
+//             </View>
+//           </TouchableOpacity>
+//         )}
+//       />
+//       <TouchableOpacity style={styles.fab} onPress={() => navigation.navigate("NewMessage")}>
+//         <Ionicons name="add" size={24} color="#fff" />
+//       </TouchableOpacity>
+//     </View>
+//   );
+// }
+
+// function AIChatbotScreen() {
+//   const navigation = useNavigation();
+//   const [msgs, setMsgs] = useState([{ id: 1, text: "Hi! I'm your AI Assistant. Need help with Internships or MoUs?", sender: 'ai' }]);
+//   const [typing, setTyping] = useState(false);
+//   const [input, setInput] = useState("");
+
+//   const handleSend = () => {
+//     if (!input) return;
+//     const userMsg = { id: Date.now(), text: input, sender: 'user' };
+//     setMsgs(prev => [...prev, userMsg]);
+//     setInput("");
+//     setTyping(true);
+
+//     // Simulate AI thinking
+//     setTimeout(() => {
+//       const aiMsg = { id: Date.now() + 1, text: "I can certainly help with that. Please verify your company profile details first.", sender: 'ai' };
+//       setMsgs(prev => [...prev, aiMsg]);
+//       setTyping(false);
+//     }, 1500);
+//   };
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <View style={styles.header}>
+//         <TouchableOpacity onPress={() => navigation.goBack()}><Ionicons name="arrow-back" size={24} color={COLORS.primary} /></TouchableOpacity>
+//         <Text style={styles.headerTitle}>AI Assistant</Text>
+//         <Ionicons name="ellipsis-vertical" size={24} color={COLORS.primary} />
+//       </View>
+//       <FlatList
+//         data={msgs}
+//         keyExtractor={item => item.id.toString()}
+//         contentContainerStyle={{ padding: 16 }}
+//         renderItem={({ item }) => (
+//           <View style={[styles.aiBubble, item.sender === 'user' ? styles.aiUser : styles.aiBot]}>
+//             {item.sender === 'ai' && <Ionicons name="sparkles" size={16} color={COLORS.primary} style={{ marginRight: 8 }} />}
+//             <Text style={item.sender === 'user' ? { color: '#fff' } : { color: COLORS.text }}>{item.text}</Text>
+//           </View>
+//         )}
+//       />
+//       {typing && <Text style={{ marginLeft: 20, marginBottom: 10, color: COLORS.textLight, fontStyle: 'italic' }}>AI is typing...</Text>}
+//       <View style={styles.chatInputBar}>
+//         <TextInput style={styles.chatInput} placeholder="Ask AI anything..." value={input} onChangeText={setInput} />
+//         <TouchableOpacity style={[styles.sendBtn, { backgroundColor: COLORS.secondary }]} onPress={handleSend}>
+//           <Ionicons name="arrow-up" size={20} color="#fff" />
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   );
+// }
+
+// const NewMessageScreen = () => <View style={styles.screenContainer}><Header title="New Message" back={true} /></View>;
+
+// // --- PROFILE ---
+// function ProfileScreen() {
+//   const { userProfile, setUserProfile } = useContext(DashboardContext);
+//   const navigation = useNavigation();
+
+//   return (
+//     <ScrollView style={styles.screenContainer}>
+//       <Header title="Company Profile" back={true} />
+//       <View style={{ alignItems: 'center', padding: 24, backgroundColor: '#fff' }}>
+//         <Image source={{ uri: userProfile.logo }} style={{ width: 100, height: 100, borderRadius: 50, marginBottom: 16 }} />
+//         <Text style={{ fontSize: 22, fontWeight: 'bold', color: COLORS.primary }}>{userProfile.name}</Text>
+//         <Text style={{ color: COLORS.textLight }}>{userProfile.email}</Text>
+//         <TouchableOpacity style={{ marginTop: 16, padding: 8, borderWidth: 1, borderColor: COLORS.border, borderRadius: 8 }}>
+//           <Text style={{ color: COLORS.primary }}>Change Logo</Text>
+//         </TouchableOpacity>
+//       </View>
+
+//       <View style={styles.formContainer}>
+//         <Text style={styles.sectionHeader}>Company Details</Text>
+
+//         <Text style={styles.formLabel}>Industry</Text>
+//         <TextInput style={styles.input} value="Software Development" />
+
+//         <Text style={styles.formLabel}>Website</Text>
+//         <TextInput style={styles.input} value="https://techsolutions.com" />
+
+//         <Text style={styles.formLabel}>Address</Text>
+//         <TextInput style={styles.input} value="Islamabad, Pakistan" />
+
+//         <TouchableOpacity style={styles.primaryButton}>
+//           <Text style={styles.primaryButtonText}>Save Changes</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </ScrollView>
+//   )
+// }
+
+// // --- DRAWER ---
+// function CustomDrawer(props: any) {
+//   const { userProfile } = useContext(DashboardContext);
+//   return (
+//     <DrawerContentScrollView {...props} contentContainerStyle={{ backgroundColor: COLORS.white, flex: 1 }}>
+//       <View style={styles.drawerHeader}>
+//         <Image source={{ uri: userProfile.logo }} style={styles.drawerAvatar} />
+//         <Text style={styles.drawerName}>{userProfile.name}</Text>
+//         <Text style={styles.drawerEmail}>Industry Account</Text>
+//       </View>
+//       <View style={{ flex: 1, paddingTop: 10 }}>
+//         <DrawerItemList {...props} />
+//       </View>
+//       <TouchableOpacity style={styles.logoutItem} onPress={() => alert('Logging out...')}>
+//         <Ionicons name="log-out-outline" size={22} color={COLORS.danger} />
+//         <Text style={{ color: COLORS.danger, marginLeft: 16, fontSize: 16, fontWeight: '500' }}>Logout</Text>
+//       </TouchableOpacity>
+//     </DrawerContentScrollView>
+//   );
+// }
+
+// const Drawer = createDrawerNavigator();
+
+// const MainApp = () => {
+//   return (
+//     <DashboardProvider>
+//       <Drawer.Navigator
+//         drawerContent={props => <CustomDrawer {...props} />}
+//         screenOptions={{
+//           headerShown: false,
+//           drawerActiveBackgroundColor: COLORS.accent,
+//           drawerActiveTintColor: COLORS.primary,
+//           drawerInactiveTintColor: COLORS.textLight,
+//           drawerLabelStyle: { marginLeft: -10, fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto', fontSize: 15 }
+//         }}
+//       >
+//         <Drawer.Screen name="Home" component={HomeScreen} options={{ drawerIcon: ({ color }) => <Ionicons name="grid-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="PostInternship" component={PostInternship} options={{ title: 'Internships', drawerIcon: ({ color }) => <Ionicons name="briefcase-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="ManageProjects" component={ManageProjects} options={{ title: 'Projects', drawerIcon: ({ color }) => <Ionicons name="flask-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="MoUs" component={MoUScreen} options={{ title: 'MoUs', drawerIcon: ({ color }) => <Ionicons name="document-text-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="MessagesMain" component={MessagesScreen} options={{ title: 'Messages', drawerIcon: ({ color }) => <Ionicons name="chatbubble-ellipses-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="Profile" component={ProfileScreen} options={{ drawerIcon: ({ color }) => <Ionicons name="person-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="AIChatbot" component={AIChatbotScreen} options={{ title: 'AI Assistant', drawerIcon: ({ color }) => <Ionicons name="sparkles-outline" size={22} color={color} /> }} />
+
+//         {/* Hidden Screens */}
+//         <Drawer.Screen name="PostNewInternship" component={PostNewInternshipScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="ViewPostedInternships" component={ViewPostedInternshipsScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="DraftInternships" component={DraftInternshipsScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="PostNewProject" component={PostNewProjectScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="ChatScreen" component={ChatScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="NewMessage" component={NewMessageScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//       </Drawer.Navigator>
+//     </DashboardProvider>
+//   );
+// };
+
+// export default function App() {
+//   return (
+//     // If using Expo Router, you might not need NavigationContainer
+//     // But for standalone usage:
+//     // <NavigationContainer>
+//     <MainApp />
+//     // </NavigationContainer>
+//   );
+// }
+
+// // --- STYLES ---
+// const styles = StyleSheet.create({
+//   screenContainer: {
+//     flex: 1,
+//     backgroundColor: COLORS.background,
+//   },
+//   scrollContent: {
+//     padding: 16,
+//     paddingBottom: 40,
+//   },
+//   header: {
+//     backgroundColor: COLORS.white,
+//     paddingTop: Platform.OS === 'ios' ? 50 : 40,
+//     paddingBottom: 16,
+//     paddingHorizontal: 20,
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     alignItems: 'center',
+//     borderBottomWidth: 1,
+//     borderBottomColor: '#F0F0F0',
+//     elevation: 2,
+//     shadowColor: '#000',
+//     shadowOffset: { width: 0, height: 2 },
+//     shadowOpacity: 0.05,
+//   },
+//   headerTitle: {
+//     fontSize: 18,
+//     fontWeight: '700',
+//     color: COLORS.primary,
+//   },
+//   greetingText: {
+//     fontSize: 12,
+//     color: COLORS.textLight,
+//   },
+//   headerAvatar: {
+//     width: 40,
+//     height: 40,
+//     borderRadius: 20,
+//     borderWidth: 2,
+//     borderColor: COLORS.accent,
+//   },
+//   headerBtn: {
+//     padding: 8,
+//   },
+//   aiFab: {
+//     width: 40,
+//     height: 40,
+//     borderRadius: 20,
+//     backgroundColor: COLORS.primary,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     shadowColor: COLORS.primary,
+//     shadowOffset: { width: 0, height: 4 },
+//     shadowOpacity: 0.3,
+//     elevation: 5
+//   },
+
+//   // Dashboard Home Styles
+//   statsRow: {
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     marginBottom: 24,
+//   },
+//   statCardSmall: {
+//     flex: 1,
+//     backgroundColor: COLORS.white,
+//     padding: 16,
+//     borderRadius: 12,
+//     alignItems: 'center',
+//     marginHorizontal: 4,
+//     shadowColor: '#000',
+//     shadowOffset: { width: 0, height: 2 },
+//     shadowOpacity: 0.05,
+//     elevation: 2,
+//   },
+//   statNumber: {
+//     fontSize: 20,
+//     fontWeight: 'bold',
+//     color: COLORS.primary,
+//   },
+//   statLabel: {
+//     fontSize: 12,
+//     color: COLORS.textLight,
+//     marginTop: 4,
+//   },
+//   sectionHeader: {
+//     fontSize: 16,
+//     fontWeight: '600',
+//     color: COLORS.text,
+//     marginBottom: 12,
+//     marginLeft: 4,
+//   },
+//   cardContainer: {
+//     gap: 12,
+//   },
+//   card: {
+//     backgroundColor: COLORS.white,
+//     padding: 16,
+//     borderRadius: 16,
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     shadowColor: '#000',
+//     shadowOffset: { width: 0, height: 2 },
+//     shadowOpacity: 0.05,
+//     elevation: 2,
+//     marginBottom: 4,
+//   },
+//   iconCircle: {
+//     width: 50,
+//     height: 50,
+//     borderRadius: 25,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     marginRight: 16,
+//   },
+//   cardTextContainer: {
+//     flex: 1,
+//   },
+//   cardTitle: {
+//     fontSize: 16,
+//     fontWeight: '700',
+//     color: COLORS.text,
+//   },
+//   cardDesc: {
+//     fontSize: 13,
+//     color: COLORS.textLight,
+//     marginTop: 2,
+//   },
+//   notificationCard: {
+//     backgroundColor: COLORS.white,
+//     borderRadius: 16,
+//     paddingHorizontal: 16,
+//   },
+//   notifItem: {
+//     paddingVertical: 16,
+//     borderBottomWidth: 1,
+//     borderBottomColor: COLORS.border,
+//     flexDirection: 'row',
+//     alignItems: 'flex-start',
+//   },
+//   notifDot: {
+//     width: 8,
+//     height: 8,
+//     borderRadius: 4,
+//     backgroundColor: COLORS.primary,
+//     marginTop: 6,
+//     marginRight: 12,
+//   },
+//   notifText: {
+//     flex: 1,
+//     fontSize: 14,
+//     color: COLORS.text,
+//     lineHeight: 20,
+//   },
+//   notifTime: {
+//     fontSize: 12,
+//     color: COLORS.textLight,
+//     marginLeft: 8,
+//   },
+
+//   // Lists & Items
+//   listItem: {
+//     backgroundColor: COLORS.white,
+//     borderRadius: 12,
+//     padding: 16,
+//     marginBottom: 12,
+//     borderWidth: 1,
+//     borderColor: 'rgba(0,0,0,0.03)',
+//     shadowColor: '#000',
+//     shadowOffset: { width: 0, height: 1 },
+//     shadowOpacity: 0.05,
+//     elevation: 2,
+//   },
+//   listItemTitle: {
+//     fontSize: 16,
+//     fontWeight: '700',
+//     color: COLORS.text,
+//   },
+//   listItemCompany: {
+//     fontSize: 14,
+//     color: COLORS.textLight,
+//     marginTop: 2,
+//   },
+//   listItemDate: {
+//     fontSize: 12,
+//     color: '#999',
+//     marginTop: 8
+//   },
+//   statusBadge: {
+//     paddingHorizontal: 8,
+//     paddingVertical: 4,
+//     borderRadius: 6,
+//   },
+//   statusText: {
+//     fontSize: 10,
+//     fontWeight: '700',
+//     textTransform: 'uppercase',
+//   },
+//   actionLink: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     gap: 4,
+//     marginTop: 12
+//   },
+
+//   // Menu Grid
+//   heroSection: {
+//     paddingVertical: 24,
+//     alignItems: 'center',
+//   },
+//   heroIcon: {
+//     width: 64, height: 64, borderRadius: 32,
+//     justifyContent: 'center', alignItems: 'center', marginBottom: 16
+//   },
+//   heroTitle: {
+//     fontSize: 24,
+//     fontWeight: 'bold',
+//     color: COLORS.primary,
+//   },
+//   heroSubtitle: {
+//     fontSize: 14,
+//     color: COLORS.textLight,
+//     marginTop: 4,
+//   },
+//   gridContainer: {
+//     flexDirection: 'row',
+//     flexWrap: 'wrap',
+//     gap: 12,
+//   },
+//   menuCard: {
+//     width: (width - 44) / 2, // 2 columns
+//     backgroundColor: COLORS.white,
+//     padding: 16,
+//     borderRadius: 16,
+//     alignItems: 'center',
+//     borderWidth: 1,
+//     borderColor: COLORS.border,
+//   },
+//   menuCardTitle: {
+//     fontSize: 14,
+//     fontWeight: 'bold',
+//     color: COLORS.text,
+//     textAlign: 'center',
+//   },
+//   menuCardDesc: {
+//     fontSize: 11,
+//     color: COLORS.textLight,
+//     textAlign: 'center',
+//     marginTop: 4,
+//   },
+
+//   // Forms
+//   formContainer: {
+//     padding: 20,
+//   },
+//   formLabel: {
+//     fontSize: 14,
+//     fontWeight: '600',
+//     color: COLORS.primary,
+//     marginBottom: 8,
+//     marginTop: 16,
+//   },
+//   input: {
+//     backgroundColor: COLORS.white,
+//     borderWidth: 1,
+//     borderColor: COLORS.border,
+//     borderRadius: 8,
+//     padding: 12,
+//     fontSize: 16,
+//     color: COLORS.text,
+//   },
+//   textArea: {
+//     textAlignVertical: 'top',
+//     height: 100,
+//   },
+//   primaryButton: {
+//     backgroundColor: COLORS.primary,
+//     padding: 16,
+//     borderRadius: 12,
+//     alignItems: 'center',
+//     marginTop: 32,
+//     flexDirection: 'row',
+//     justifyContent: 'center'
+//   },
+//   primaryButtonText: {
+//     color: COLORS.white,
+//     fontSize: 16,
+//     fontWeight: '600',
+//   },
+
+//   // Chat
+//   chatHeader: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     paddingTop: Platform.OS === 'ios' ? 50 : 20,
+//     padding: 16,
+//     backgroundColor: COLORS.white,
+//     borderBottomWidth: 1,
+//     borderBottomColor: COLORS.border,
+//   },
+//   chatAvatar: {
+//     width: 36, height: 36, borderRadius: 18, marginLeft: 16, marginRight: 12,
+//   },
+//   chatName: {
+//     fontSize: 16, fontWeight: '700', color: COLORS.text
+//   },
+//   chatStatus: {
+//     fontSize: 12, color: COLORS.success,
+//   },
+//   chatInputBar: {
+//     padding: 16,
+//     backgroundColor: COLORS.white,
+//     borderTopWidth: 1,
+//     borderTopColor: COLORS.border,
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//   },
+//   chatInput: {
+//     flex: 1,
+//     backgroundColor: COLORS.background,
+//     borderRadius: 24,
+//     paddingHorizontal: 16,
+//     paddingVertical: 10,
+//     marginRight: 12,
+//     color: COLORS.text,
+//   },
+//   sendBtn: {
+//     width: 44, height: 44, borderRadius: 22, backgroundColor: COLORS.primary,
+//     justifyContent: 'center', alignItems: 'center'
+//   },
+//   msgBubble: {
+//     padding: 12, borderRadius: 16, maxWidth: '80%', marginBottom: 12,
+//   },
+//   msgMe: {
+//     alignSelf: 'flex-end', backgroundColor: COLORS.primary,
+//     borderBottomRightRadius: 2,
+//   },
+//   msgThem: {
+//     alignSelf: 'flex-start', backgroundColor: COLORS.white,
+//     borderBottomLeftRadius: 2, borderWidth: 1, borderColor: COLORS.border,
+//   },
+//   msgText: {
+//     fontSize: 15,
+//   },
+//   msgTime: {
+//     fontSize: 10, marginTop: 4, alignSelf: 'flex-end',
+//   },
+
+//   // Chat List
+//   chatItem: {
+//     flexDirection: 'row',
+//     padding: 16,
+//     backgroundColor: COLORS.white,
+//     borderBottomWidth: 1,
+//     borderBottomColor: COLORS.background,
+//   },
+//   chatListAvatar: {
+//     width: 50, height: 50, borderRadius: 25, marginRight: 16,
+//   },
+//   chatListName: {
+//     fontSize: 16, fontWeight: '600', color: COLORS.text,
+//   },
+//   chatListTime: {
+//     fontSize: 12, color: COLORS.textLight,
+//   },
+//   chatListMsg: {
+//     fontSize: 14, color: COLORS.textLight, marginTop: 4,
+//   },
+//   fab: {
+//     position: 'absolute',
+//     bottom: 24, right: 24,
+//     width: 56, height: 56, borderRadius: 28,
+//     backgroundColor: COLORS.primary,
+//     justifyContent: 'center', alignItems: 'center',
+//     elevation: 5, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3
+//   },
+
+//   // Drawer
+//   drawerHeader: {
+//     padding: 24, paddingTop: 48,
+//     backgroundColor: '#f8f9fa',
+//     borderBottomWidth: 1, borderBottomColor: COLORS.border,
+//   },
+//   drawerAvatar: {
+//     width: 64, height: 64, borderRadius: 32, marginBottom: 12,
+//   },
+//   drawerName: {
+//     fontSize: 18, fontWeight: 'bold', color: COLORS.primary,
+//   },
+//   drawerEmail: {
+//     fontSize: 13, color: COLORS.textLight,
+//   },
+//   logoutItem: {
+//     flexDirection: 'row', alignItems: 'center', padding: 20, borderTopWidth: 1, borderTopColor: COLORS.border,
+//   },
+
+//   // Misc Utilities
+//   rowBetween: {
+//     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+//   },
+//   activeTag: {
+//     backgroundColor: '#DEF7EC', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 4,
+//   },
+//   activeTagText: {
+//     color: COLORS.success, fontSize: 10, fontWeight: '700', textTransform: 'uppercase',
+//   },
+//   listStatsRow: {
+//     flexDirection: 'row', marginTop: 12, gap: 16,
+//   },
+//   listStat: {
+//     flexDirection: 'row', alignItems: 'center', gap: 6,
+//   },
+//   listStatText: {
+//     fontSize: 12, color: COLORS.textLight,
+//   },
+//   divider: {
+//     height: 1, backgroundColor: COLORS.border, marginVertical: 12,
+//   },
+//   textBtn: {
+//     padding: 4,
+//   },
+//   textBtnText: {
+//     color: COLORS.textLight, fontSize: 13, fontWeight: '500',
+//   },
+//   outlineBtnSmall: {
+//     borderWidth: 1, borderColor: COLORS.primary, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 4,
+//   },
+//   outlineBtnText: {
+//     color: COLORS.primary, fontSize: 12, fontWeight: '500',
+//   },
+//   centerContent: {
+//     flex: 1, justifyContent: 'center', alignItems: 'center',
+//   },
+//   emptyText: {
+//     marginTop: 16, color: COLORS.textLight, fontSize: 16,
+//   },
+
+//   // AI Specific
+//   aiBubble: {
+//     padding: 12, borderRadius: 12, maxWidth: '85%', marginBottom: 12, flexDirection: 'row',
+//   },
+//   aiBot: {
+//     alignSelf: 'flex-start', backgroundColor: '#E3F2FD',
+//   },
+//   aiUser: {
+//     alignSelf: 'flex-end', backgroundColor: COLORS.primary,
+//   },
+// });
+
+
+// import { Ionicons } from "@expo/vector-icons";
+// import {
+//   createDrawerNavigator,
+//   DrawerContentScrollView,
+//   DrawerItemList,
+// } from "@react-navigation/drawer";
+// import { useNavigation } from "@react-navigation/native";
+// import * as ImagePicker from 'expo-image-picker'; // Image Picker Import
+// import React, { createContext, useContext, useState } from "react";
+// import {
+//   ActivityIndicator,
+//   Alert,
+//   Dimensions,
+//   FlatList,
+//   Image,
+//   KeyboardAvoidingView,
+//   Platform,
+//   ScrollView,
+//   StatusBar,
+//   StyleSheet,
+//   Text,
+//   TextInput,
+//   TouchableOpacity,
+//   View
+// } from "react-native";
+
+// const { width } = Dimensions.get('window');
+
+// // --- THEME & CONSTANTS ---
+// const COLORS = {
+//   primary: "#193648",
+//   secondary: "#2C5364",
+//   accent: "#e8f0f5",
+//   background: "#F5F7FA",
+//   white: "#FFFFFF",
+//   text: "#1F2937",
+//   textLight: "#6B7280",
+//   success: "#10B981",
+//   warning: "#F59E0B",
+//   danger: "#EF4444",
+//   border: "#E5E7EB"
+// };
+
+// // --- DATA CONTEXT (The Logic Engine) ---
+// const DashboardContext = createContext<any>(null);
+
+// const DashboardProvider = ({ children }: any) => {
+//   // Mock Data State
+//   const [internships, setInternships] = useState([
+//     { id: 1, title: "Frontend Developer Intern", company: "Tech Solutions", date: "2024-01-20", applications: 45, status: "Active" },
+//     { id: 2, title: "Mobile App Developer", company: "Tech Solutions", date: "2024-01-18", applications: 32, status: "Active" },
+//   ]);
+
+//   const [projects, setProjects] = useState([
+//     { id: 1, title: "AI Healthcare Diagnostics", type: "Research", date: "2024-01-22", applications: 23, status: "Active" },
+//   ]);
+
+//   const [mous, setMous] = useState([
+//     { id: 1, university: "Riphah International University", dept: "SE Department", type: "Research Collaboration", status: "Active", date: "2023-11-15" },
+//     { id: 2, university: "Riphah International University", dept: "SE Department", type: "Recruitment Drive", status: "Pending", date: "2024-02-01" },
+//   ]);
+
+//   const [userProfile, setUserProfile] = useState({
+//     name: "Tech Solutions Ltd",
+//     email: "hr@techsolutions.com",
+//     logo: "https://ui-avatars.com/api/?name=Tech+Solutions&background=193648&color=fff&size=256"
+//   });
+
+//   const addInternship = (data: any) => {
+//     const newInternship = {
+//       id: Date.now(),
+//       ...data,
+//       date: new Date().toISOString().split('T')[0],
+//       applications: 0,
+//       status: "Active"
+//     };
+//     setInternships([newInternship, ...internships]);
+//   };
+
+//   const addProject = (data: any) => {
+//     const newProject = {
+//       id: Date.now(),
+//       ...data,
+//       date: new Date().toISOString().split('T')[0],
+//       applications: 0,
+//       status: "Active"
+//     };
+//     setProjects([newProject, ...projects]);
+//   };
+
+//   // New Logic for Adding MoU
+//   const addMoU = (data: any) => {
+//     const newMoU = {
+//       id: Date.now(),
+//       ...data,
+//       status: "Pending", // Default status
+//       date: new Date().toISOString().split('T')[0],
+//     };
+//     setMous([newMoU, ...mous]);
+//   };
+
+//   // Logic for Updating Profile Image
+//   const updateLogo = (uri: string) => {
+//     setUserProfile(prev => ({ ...prev, logo: uri }));
+//   };
+
+//   return (
+//     <DashboardContext.Provider value={{
+//       internships, addInternship,
+//       projects, addProject,
+//       mous, addMoU,
+//       userProfile, updateLogo
+//     }}>
+//       {children}
+//     </DashboardContext.Provider>
+//   );
+// };
+
+// // --- REUSABLE COMPONENTS ---
+// const Header = ({ title, back = false, actionIcon, onAction }: any) => {
+//   const navigation = useNavigation<any>();
+//   return (
+//     <View style={styles.header}>
+//       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+//         <TouchableOpacity
+//           onPress={() => back ? navigation.goBack() : navigation.openDrawer()}
+//           style={styles.headerBtn}
+//         >
+//           <Ionicons name={back ? "arrow-back" : "menu"} size={24} color={COLORS.primary} />
+//         </TouchableOpacity>
+//         <Text style={styles.headerTitle}>{title}</Text>
+//       </View>
+//       {actionIcon && (
+//         <TouchableOpacity onPress={onAction} style={styles.headerBtn}>
+//           <Ionicons name={actionIcon} size={24} color={COLORS.primary} />
+//         </TouchableOpacity>
+//       )}
+//     </View>
+//   );
+// };
+
+// // --- SCREENS ---
+
+// function HomeScreen() {
+//   const navigation = useNavigation<any>();
+//   const { internships, projects, mous, userProfile } = useContext(DashboardContext);
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
+//       <View style={styles.header}>
+//         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+//           <TouchableOpacity onPress={() => navigation.openDrawer()}>
+//             <Image source={{ uri: userProfile.logo }} style={styles.headerAvatar} />
+//           </TouchableOpacity>
+//           <View style={{ marginLeft: 12 }}>
+//             <Text style={styles.greetingText}>Welcome back,</Text>
+//             <Text style={styles.headerTitle}>{userProfile.name}</Text>
+//           </View>
+//         </View>
+//         <TouchableOpacity onPress={() => navigation.navigate("AIChatbot")} style={styles.aiFab}>
+//           <Ionicons name="sparkles" size={20} color={COLORS.white} />
+//         </TouchableOpacity>
+//       </View>
+
+//       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+//         <View style={styles.statsRow}>
+//           <View style={styles.statCardSmall}>
+//             <Text style={styles.statNumber}>{internships.length}</Text>
+//             <Text style={styles.statLabel}>Internships</Text>
+//           </View>
+//           <View style={styles.statCardSmall}>
+//             <Text style={styles.statNumber}>{projects.length}</Text>
+//             <Text style={styles.statLabel}>Projects</Text>
+//           </View>
+//           <View style={styles.statCardSmall}>
+//             <Text style={styles.statNumber}>{mous.length}</Text>
+//             <Text style={styles.statLabel}>MoUs</Text>
+//           </View>
+//         </View>
+
+//         <Text style={styles.sectionHeader}>Quick Actions</Text>
+
+//         <View style={styles.cardContainer}>
+//           <TouchableOpacity
+//             style={styles.card}
+//             activeOpacity={0.9}
+//             onPress={() => navigation.navigate("PostInternship")}
+//           >
+//             <View style={[styles.iconCircle, { backgroundColor: '#E3F2FD' }]}>
+//               <Ionicons name="briefcase" size={28} color="#1565C0" />
+//             </View>
+//             <View style={styles.cardTextContainer}>
+//               <Text style={styles.cardTitle}>Internships</Text>
+//               <Text style={styles.cardDesc}>Post roles & manage applicants.</Text>
+//             </View>
+//             <Ionicons name="chevron-forward" size={20} color={COLORS.textLight} />
+//           </TouchableOpacity>
+
+//           <TouchableOpacity
+//             style={styles.card}
+//             activeOpacity={0.9}
+//             onPress={() => navigation.navigate("ManageProjects")}
+//           >
+//             <View style={[styles.iconCircle, { backgroundColor: '#E8F5E9' }]}>
+//               <Ionicons name="flask" size={28} color="#2E7D32" />
+//             </View>
+//             <View style={styles.cardTextContainer}>
+//               <Text style={styles.cardTitle}>R&D Projects</Text>
+//               <Text style={styles.cardDesc}>Collaborate with Riphah International University.</Text>
+//             </View>
+//             <Ionicons name="chevron-forward" size={20} color={COLORS.textLight} />
+//           </TouchableOpacity>
+
+//           <TouchableOpacity
+//             style={styles.card}
+//             activeOpacity={0.9}
+//             onPress={() => navigation.navigate("MoUs")}
+//           >
+//             <View style={[styles.iconCircle, { backgroundColor: '#FFF3E0' }]}>
+//               <Ionicons name="document-text" size={28} color="#E65100" />
+//             </View>
+//             <View style={styles.cardTextContainer}>
+//               <Text style={styles.cardTitle}>Agreements (MoUs)</Text>
+//               <Text style={styles.cardDesc}>Manage collaborations.</Text>
+//             </View>
+//             <Ionicons name="chevron-forward" size={20} color={COLORS.textLight} />
+//           </TouchableOpacity>
+//         </View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+// // --- UPDATED MOU SCREEN (With Create Logic) ---
+// function MoUScreen() {
+//   const navigation = useNavigation<any>();
+//   const { mous } = useContext(DashboardContext);
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Collaborations (MoUs)" back={true} />
+
+//       {/* Create Button */}
+//       <View style={{ padding: 16, paddingBottom: 0 }}>
+//         <TouchableOpacity
+//           style={styles.createButton}
+//           onPress={() => navigation.navigate('CreateMoU')}
+//         >
+//           <Ionicons name="add-circle-outline" size={20} color={COLORS.white} />
+//           <Text style={styles.createButtonText}>Request New MoU</Text>
+//         </TouchableOpacity>
+//       </View>
+
+//       <FlatList
+//         data={mous}
+//         keyExtractor={item => item.id.toString()}
+//         contentContainerStyle={{ padding: 16 }}
+//         renderItem={({ item }) => (
+//           <View style={styles.listItem}>
+//             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
+//               <View>
+//                 <Text style={styles.listItemTitle}>{item.university}</Text>
+//                 <Text style={styles.listSubText}>{item.dept}</Text>
+//               </View>
+//               <View style={[styles.statusBadge, { backgroundColor: item.status === 'Active' ? '#DEF7EC' : '#FEECDC' }]}>
+//                 <Text style={[styles.statusText, { color: item.status === 'Active' ? COLORS.success : COLORS.warning }]}>{item.status}</Text>
+//               </View>
+//             </View>
+
+//             <View style={styles.divider} />
+
+//             <View style={styles.rowBetween}>
+//               <Text style={styles.listItemCompany}>{item.type}</Text>
+//               <Text style={styles.listItemDate}>{item.date}</Text>
+//             </View>
+//           </View>
+//         )}
+//       />
+//     </View>
+//   );
+// }
+
+// // --- NEW SCREEN: CREATE MOU ---
+// function CreateMoUScreen() {
+//   const navigation = useNavigation();
+//   const { addMoU } = useContext(DashboardContext);
+//   const [loading, setLoading] = useState(false);
+
+//   // Form State
+//   const [uniName, setUniName] = useState('Riphah International University'); // Default
+//   const [dept, setDept] = useState('');
+//   const [type, setType] = useState('');
+//   const [desc, setDesc] = useState('');
+
+//   const handleCreate = () => {
+//     if (!dept || !type) {
+//       Alert.alert("Missing Details", "Please specify the department and collaboration type.");
+//       return;
+//     }
+
+//     setLoading(true);
+//     setTimeout(() => {
+//       addMoU({
+//         university: uniName,
+//         dept: dept,
+//         type: type,
+//         description: desc
+//       });
+//       setLoading(false);
+//       Alert.alert("Request Sent", "Your MoU request has been sent to Riphah Administration.", [
+//         { text: "OK", onPress: () => navigation.goBack() }
+//       ]);
+//     }, 1500);
+//   };
+
+//   return (
+//     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.screenContainer}>
+//       <Header title="Request MoU" back={true} />
+//       <ScrollView contentContainerStyle={styles.formContainer}>
+//         <Text style={styles.sectionHeader}>Partnership Details</Text>
+
+//         <Text style={styles.formLabel}>University Name</Text>
+//         <TextInput
+//           style={[styles.input, { backgroundColor: '#f0f0f0', color: '#555' }]}
+//           value={uniName}
+//           editable={false} // Locked to Riphah or can be editable
+//         />
+
+//         <Text style={styles.formLabel}>Department *</Text>
+//         <TextInput
+//           style={styles.input}
+//           placeholder="e.g. Software Engineering Department"
+//           value={dept}
+//           onChangeText={setDept}
+//         />
+
+//         <Text style={styles.formLabel}>Collaboration Type *</Text>
+//         <TextInput
+//           style={styles.input}
+//           placeholder="e.g. Research, Internship Drive, Seminars"
+//           value={type}
+//           onChangeText={setType}
+//         />
+
+//         <Text style={styles.formLabel}>Proposal / Description</Text>
+//         <TextInput
+//           style={[styles.input, styles.textArea]}
+//           placeholder="Briefly describe the objectives of this MoU..."
+//           multiline
+//           numberOfLines={5}
+//           value={desc}
+//           onChangeText={setDesc}
+//         />
+
+//         <TouchableOpacity
+//           style={styles.primaryButton}
+//           onPress={handleCreate}
+//           disabled={loading}
+//         >
+//           {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Submit Request</Text>}
+//         </TouchableOpacity>
+
+//       </ScrollView>
+//     </KeyboardAvoidingView>
+//   );
+// }
+
+// // --- UPDATED MESSAGES SCREEN (University Only) ---
+// function MessagesScreen() {
+//   const navigation = useNavigation<any>();
+
+//   // Hardcoded to University Departments only
+//   const chats = [
+//     {
+//       id: 1,
+//       name: "Internship Incharge",
+//       role: "Software Engineering Dept",
+//       msg: "We have received your internship applications.",
+//       time: "10:30 AM",
+//       avatar: "https://ui-avatars.com/api/?name=ORIC+Incharge&background=193648&color=fff"
+//     },
+//     {
+//       id: 2,
+//       name: "Placement Office",
+//       role: "Industry laison Incharge",
+//       msg: "Can we schedule an interview session next week?",
+//       time: "Yesterday",
+//       avatar: "https://ui-avatars.com/api/?name=Placement+Office&background=2C5364&color=fff"
+//     },
+//     {
+//       id: 3,
+//       name: "Dr. Ali",
+//       role: "Computer Science Dept",
+//       msg: "Your requested CVs are ready for review.",
+//       time: "2 days ago",
+//       avatar: "https://ui-avatars.com/api/?name=Dr+Ali&background=0D8ABC&color=fff"
+//     },
+//   ];
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Messages" back={true} />
+//       <FlatList
+//         data={chats}
+//         keyExtractor={item => item.id.toString()}
+//         contentContainerStyle={{ paddingTop: 8 }}
+//         renderItem={({ item }) => (
+//           <TouchableOpacity style={styles.chatItem} onPress={() => navigation.navigate("ChatScreen", { conversation: item })}>
+//             <Image source={{ uri: item.avatar }} style={styles.chatListAvatar} />
+//             <View style={{ flex: 1 }}>
+//               <View style={styles.rowBetween}>
+//                 <Text style={styles.chatListName}>{item.name}</Text>
+//                 <Text style={styles.chatListTime}>{item.time}</Text>
+//               </View>
+//               <Text style={{ fontSize: 11, color: COLORS.primary, marginBottom: 2 }}>{item.role}</Text>
+//               <Text style={styles.chatListMsg} numberOfLines={1}>{item.msg}</Text>
+//             </View>
+//           </TouchableOpacity>
+//         )}
+//       />
+//     </View>
+//   );
+// }
+
+// // --- UPDATED PROFILE SCREEN (Working Image Picker) ---
+// function ProfileScreen() {
+//   const { userProfile, updateLogo } = useContext(DashboardContext);
+
+//   const pickImage = async () => {
+//     // Request Permission
+//     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+//     if (status !== 'granted') {
+//       Alert.alert('Permission needed', 'Sorry, we need camera roll permissions to change your logo!');
+//       return;
+//     }
+
+//     // Open Picker
+//     let result = await ImagePicker.launchImageLibraryAsync({
+//       mediaTypes: ImagePicker.MediaTypeOptions.Images,
+//       allowsEditing: true,
+//       aspect: [1, 1],
+//       quality: 1,
+//     });
+
+//     if (!result.canceled) {
+//       updateLogo(result.assets[0].uri);
+//     }
+//   };
+
+//   return (
+//     <ScrollView style={styles.screenContainer}>
+//       <Header title="Company Profile" back={true} />
+
+//       <View style={styles.profileHeaderCard}>
+//         <View style={styles.imageWrapper}>
+//           <Image source={{ uri: userProfile.logo }} style={styles.profileBigImage} />
+//           <TouchableOpacity style={styles.cameraBtn} onPress={pickImage}>
+//             <Ionicons name="camera" size={18} color="#fff" />
+//           </TouchableOpacity>
+//         </View>
+//         <Text style={styles.profileName}>{userProfile.name}</Text>
+//         <Text style={styles.profileEmail}>{userProfile.email}</Text>
+//         <View style={styles.activeStatusTag}>
+//           <View style={styles.greenDot} />
+//           <Text style={styles.activeText}>Verified Industry Partner</Text>
+//         </View>
+//       </View>
+
+//       <View style={styles.formContainer}>
+//         <Text style={styles.sectionHeader}>Company Details</Text>
+//         <Text style={styles.formLabel}>Industry Sector</Text>
+//         <TextInput style={styles.input} value="Software Development" editable={false} />
+
+//         <Text style={styles.formLabel}>Headquarters</Text>
+//         <TextInput style={styles.input} value="Islamabad, Pakistan" />
+
+//         <Text style={styles.formLabel}>Focal Person</Text>
+//         <TextInput style={styles.input} value="Mr. Ahmed Khan" />
+
+//         <TouchableOpacity style={styles.primaryButton}>
+//           <Text style={styles.primaryButtonText}>Update Profile</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </ScrollView>
+//   )
+// }
+
+// // --- OTHER EXISTING SCREENS (Briefcase, Chat, etc.) ---
+// function PostInternship() {
+//   const navigation = useNavigation();
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Internships" back={true} />
+//       <View style={styles.centerContent}>
+//         <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.navigate("PostNewInternship" as any)}>
+//           <Text style={styles.primaryButtonText}>Post New Internship</Text>
+//         </TouchableOpacity>
+//         <TouchableOpacity style={[styles.primaryButton, { marginTop: 12, backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.primary }]} onPress={() => navigation.navigate("ViewPostedInternships" as any)}>
+//           <Text style={[styles.primaryButtonText, { color: COLORS.primary }]}>View Posted Jobs</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   );
+// }
+
+// function PostNewInternshipScreen() {
+//   const navigation = useNavigation();
+//   const { addInternship } = useContext(DashboardContext);
+//   const [title, setTitle] = useState("");
+
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Post Job" back={true} />
+//       <View style={styles.formContainer}>
+//         <Text style={styles.formLabel}>Title</Text>
+//         <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Internship Title" />
+//         <TouchableOpacity style={styles.primaryButton} onPress={() => { addInternship({ title, company: "My Company" }); navigation.goBack(); }}>
+//           <Text style={styles.primaryButtonText}>Submit</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   )
+// }
+
+// function ViewPostedInternshipsScreen() {
+//   const { internships } = useContext(DashboardContext);
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="My Posts" back={true} />
+//       <FlatList data={internships} renderItem={({ item }) => (
+//         <View style={styles.listItem}><Text style={styles.listItemTitle}>{item.title}</Text></View>
+//       )} />
+//     </View>
+//   )
+// }
+
+// function ManageProjects() {
+//   const navigation = useNavigation();
+//   const { projects } = useContext(DashboardContext);
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="Projects" back={true} />
+//       <TouchableOpacity style={[styles.primaryButton, { margin: 16 }]} onPress={() => navigation.navigate("PostNewProject" as any)}>
+//         <Text style={styles.primaryButtonText}>Add Project</Text>
+//       </TouchableOpacity>
+//       <FlatList data={projects} renderItem={({ item }: any) => (
+//         <View style={[styles.listItem, { marginHorizontal: 16 }]}><Text style={styles.listItemTitle}>{item.title}</Text></View>
+//       )} />
+//     </View>
+//   )
+// }
+// function PostNewProjectScreen() {
+//   const navigation = useNavigation();
+//   const { addProject } = useContext(DashboardContext);
+//   const [title, setTitle] = useState("");
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="New Project" back={true} />
+//       <View style={styles.formContainer}>
+//         <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Project Title" />
+//         <TouchableOpacity style={styles.primaryButton} onPress={() => { addProject({ title, type: "Research" }); navigation.goBack(); }}>
+//           <Text style={styles.primaryButtonText}>Save</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   )
+// }
+
+// function ChatScreen({ route }: any) {
+//   const navigation = useNavigation();
+//   const { conversation } = route.params;
+//   const [messages, setMessages] = useState([
+//     { id: 1, text: conversation.msg, sender: 'them', time: conversation.time }
+//   ]);
+//   const [text, setText] = useState("");
+
+//   return (
+//     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.screenContainer}>
+//       <Header title={conversation.name} back={true} />
+//       <FlatList data={messages} renderItem={({ item }) => (
+//         <View style={[styles.msgBubble, item.sender === 'me' ? styles.msgMe : styles.msgThem]}>
+//           <Text style={{ color: item.sender === 'me' ? '#fff' : '#333' }}>{item.text}</Text>
+//         </View>
+//       )} contentContainerStyle={{ padding: 16 }} />
+//       <View style={styles.chatInputBar}>
+//         <TextInput style={styles.chatInput} value={text} onChangeText={setText} placeholder="Message University..." />
+//         <TouchableOpacity onPress={() => { if (text) { setMessages([...messages, { id: Date.now(), text, sender: 'me', time: 'Now' }]); setText(""); } }}>
+//           <Ionicons name="send" size={24} color={COLORS.primary} />
+//         </TouchableOpacity>
+//       </View>
+//     </KeyboardAvoidingView>
+//   )
+// }
+
+// function AIChatbotScreen() {
+//   const navigation = useNavigation();
+//   return (
+//     <View style={styles.screenContainer}>
+//       <Header title="AI Assistant" back={true} />
+//       <View style={styles.centerContent}><Text>CXbot</Text></View>
+//     </View>
+//   )
+// }
+
+// // --- DRAWER CONTENT ---
+// function CustomDrawer(props: any) {
+//   const { userProfile } = useContext(DashboardContext);
+//   return (
+//     <DrawerContentScrollView {...props} contentContainerStyle={{ backgroundColor: COLORS.white, flex: 1 }}>
+//       <View style={styles.drawerHeader}>
+//         <Image source={{ uri: userProfile.logo }} style={styles.drawerAvatar} />
+//         <Text style={styles.drawerName}>{userProfile.name}</Text>
+//         <Text style={styles.drawerEmail}>Industry Partner</Text>
+//       </View>
+//       <View style={{ flex: 1, paddingTop: 10 }}>
+//         <DrawerItemList {...props} />
+//       </View>
+//     </DrawerContentScrollView>
+//   );
+// }
+
+// const Drawer = createDrawerNavigator();
+
+// const MainApp = () => {
+//   return (
+//     <DashboardProvider>
+//       <Drawer.Navigator
+//         drawerContent={props => <CustomDrawer {...props} />}
+//         screenOptions={{
+//           headerShown: false,
+//           drawerActiveBackgroundColor: COLORS.accent,
+//           drawerActiveTintColor: COLORS.primary,
+//           drawerInactiveTintColor: COLORS.textLight,
+//           drawerLabelStyle: { marginLeft: -10, fontSize: 15 }
+//         }}
+//       >
+//         <Drawer.Screen name="Home" component={HomeScreen} options={{ drawerIcon: ({ color }) => <Ionicons name="grid-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="PostInternship" component={PostInternship} options={{ title: 'Internships', drawerIcon: ({ color }) => <Ionicons name="briefcase-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="ManageProjects" component={ManageProjects} options={{ title: 'Projects', drawerIcon: ({ color }) => <Ionicons name="flask-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="MoUs" component={MoUScreen} options={{ title: 'MoUs & Agreements', drawerIcon: ({ color }) => <Ionicons name="document-text-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="MessagesMain" component={MessagesScreen} options={{ title: 'Uni. Messages', drawerIcon: ({ color }) => <Ionicons name="chatbubbles-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="Profile" component={ProfileScreen} options={{ drawerIcon: ({ color }) => <Ionicons name="person-outline" size={22} color={color} /> }} />
+//         <Drawer.Screen name="AIChatbot" component={AIChatbotScreen} options={{ title: 'AI Assistant', drawerIcon: ({ color }) => <Ionicons name="sparkles-outline" size={22} color={color} /> }} />
+
+//         {/* Hidden Screens */}
+//         <Drawer.Screen name="CreateMoU" component={CreateMoUScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="PostNewInternship" component={PostNewInternshipScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="ViewPostedInternships" component={ViewPostedInternshipsScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="PostNewProject" component={PostNewProjectScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//         <Drawer.Screen name="ChatScreen" component={ChatScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+//       </Drawer.Navigator>
+//     </DashboardProvider>
+//   );
+// };
+
+// export default function App() {
+//   return (
+//     <MainApp />
+//   );
+// }
+
+// // --- STYLES ---
+// const styles = StyleSheet.create({
+//   screenContainer: { flex: 1, backgroundColor: COLORS.background },
+//   scrollContent: { padding: 16, paddingBottom: 40 },
+//   header: {
+//     backgroundColor: COLORS.white,
+//     paddingTop: Platform.OS === 'ios' ? 50 : 40,
+//     paddingBottom: 16,
+//     paddingHorizontal: 20,
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     alignItems: 'center',
+//     borderBottomWidth: 1,
+//     borderBottomColor: '#F0F0F0',
+//     elevation: 3,
+//   },
+//   headerTitle: { fontSize: 18, fontWeight: '700', color: COLORS.primary },
+//   greetingText: { fontSize: 12, color: COLORS.textLight },
+//   headerAvatar: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: COLORS.border },
+//   headerBtn: { padding: 8 },
+//   aiFab: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.primary, justifyContent: 'center', alignItems: 'center', elevation: 5 },
+
+//   // Dashboard Stats
+//   statsRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 24 },
+//   statCardSmall: { flex: 1, backgroundColor: COLORS.white, padding: 16, borderRadius: 12, alignItems: 'center', marginHorizontal: 4, elevation: 2 },
+//   statNumber: { fontSize: 20, fontWeight: 'bold', color: COLORS.primary },
+//   statLabel: { fontSize: 12, color: COLORS.textLight, marginTop: 4 },
+//   sectionHeader: { fontSize: 16, fontWeight: '600', color: COLORS.text, marginBottom: 12, marginLeft: 4 },
+
+//   // Cards
+//   cardContainer: { gap: 12 },
+//   card: { backgroundColor: COLORS.white, padding: 16, borderRadius: 16, flexDirection: 'row', alignItems: 'center', elevation: 2, marginBottom: 4 },
+//   iconCircle: { width: 50, height: 50, borderRadius: 25, justifyContent: 'center', alignItems: 'center', marginRight: 16 },
+//   cardTextContainer: { flex: 1 },
+//   cardTitle: { fontSize: 16, fontWeight: '700', color: COLORS.text },
+//   cardDesc: { fontSize: 13, color: COLORS.textLight, marginTop: 2 },
+
+//   // List Items (MoU, etc)
+//   listItem: { backgroundColor: COLORS.white, borderRadius: 12, padding: 16, marginBottom: 12, elevation: 2 },
+//   listItemTitle: { fontSize: 16, fontWeight: '700', color: COLORS.text },
+//   listSubText: { fontSize: 13, color: COLORS.primary, fontWeight: '500' },
+//   listItemCompany: { fontSize: 14, color: COLORS.textLight },
+//   listItemDate: { fontSize: 12, color: '#999' },
+//   statusBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
+//   statusText: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase' },
+//   divider: { height: 1, backgroundColor: COLORS.border, marginVertical: 10 },
+//   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+
+//   // Profile Specific
+//   profileHeaderCard: { backgroundColor: COLORS.white, alignItems: 'center', padding: 24, marginBottom: 16, borderBottomWidth: 1, borderColor: COLORS.border },
+//   imageWrapper: { position: 'relative', marginBottom: 16 },
+//   profileBigImage: { width: 100, height: 100, borderRadius: 50, borderWidth: 3, borderColor: COLORS.accent },
+//   cameraBtn: { position: 'absolute', bottom: 0, right: 0, backgroundColor: COLORS.primary, width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#fff' },
+//   profileName: { fontSize: 22, fontWeight: 'bold', color: COLORS.primary },
+//   profileEmail: { fontSize: 14, color: COLORS.textLight, marginBottom: 12 },
+//   activeStatusTag: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#DEF7EC', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20 },
+//   greenDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: COLORS.success, marginRight: 8 },
+//   activeText: { fontSize: 12, color: COLORS.success, fontWeight: '600' },
+
+//   // Forms
+//   formContainer: { padding: 20 },
+//   formLabel: { fontSize: 14, fontWeight: '600', color: COLORS.primary, marginBottom: 8, marginTop: 16 },
+//   input: { backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, borderRadius: 8, padding: 12, fontSize: 16, color: COLORS.text },
+//   textArea: { textAlignVertical: 'top', height: 100 },
+//   primaryButton: { backgroundColor: COLORS.primary, padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 32 },
+//   primaryButtonText: { color: COLORS.white, fontSize: 16, fontWeight: '600' },
+//   createButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.secondary, padding: 14, borderRadius: 10, marginBottom: 12 },
+//   createButtonText: { color: '#fff', fontWeight: 'bold', marginLeft: 8 },
+
+//   // Chat List
+//   chatItem: { flexDirection: 'row', padding: 16, backgroundColor: COLORS.white, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
+//   chatListAvatar: { width: 50, height: 50, borderRadius: 25, marginRight: 16 },
+//   chatListName: { fontSize: 16, fontWeight: '600', color: COLORS.text },
+//   chatListTime: { fontSize: 12, color: COLORS.textLight },
+//   chatListMsg: { fontSize: 14, color: COLORS.textLight },
+
+//   // Chat Detail
+//   msgBubble: { padding: 12, borderRadius: 16, maxWidth: '80%', marginBottom: 12 },
+//   msgMe: { alignSelf: 'flex-end', backgroundColor: COLORS.primary },
+//   msgThem: { alignSelf: 'flex-start', backgroundColor: '#e0e0e0' },
+//   chatInputBar: { padding: 16, backgroundColor: COLORS.white, borderTopWidth: 1, borderColor: COLORS.border, flexDirection: 'row', alignItems: 'center' },
+//   chatInput: { flex: 1, backgroundColor: COLORS.background, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, marginRight: 12 },
+
+//   // Drawer
+//   drawerHeader: { padding: 24, paddingTop: 48, backgroundColor: '#f8f9fa', borderBottomWidth: 1, borderBottomColor: COLORS.border },
+//   drawerAvatar: { width: 64, height: 64, borderRadius: 32, marginBottom: 12 },
+//   drawerName: { fontSize: 18, fontWeight: 'bold', color: COLORS.primary },
+//   drawerEmail: { fontSize: 13, color: COLORS.textLight },
+//   centerContent: { flex: 1, justifyContent: 'center', alignItems: 'center' }
+// });
